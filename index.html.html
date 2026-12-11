@@ -1,0 +1,2631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tây Nam Bộ Phái — Xưởng Tranh Thủy Mặc Giới Tử Viên & Thư Pháp Việt Phong Họa Gia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Sedgwick+Ave&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            xuan: '#F6F1E5',
+            'xuan-card': '#FBF8F0',
+            'xuan-dark': '#EAE1CE',
+            ink: '#241D17',
+            'ink-brown': '#3A2E25',
+            'ink-muted': '#5E5348',
+            seal: '#A83226',
+            'seal-dark': '#85241A',
+            bamboo: '#2F5241',
+            'bamboo-dark': '#213B2E',
+            bronze: '#D4C7B0',
+            gold: '#8C6B32',
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Segoe UI', 'system-ui', 'sans-serif'],
+            serif: ['"Noto Serif"', 'Merriweather', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F6F1E5;
+      color: #241D17;
+      font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+      background-image:
+        radial-gradient(rgba(58, 46, 37, 0.035) 1px, transparent 0),
+        radial-gradient(rgba(140, 107, 50, 0.03) 1px, transparent 0);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #EAE1CE; }
+    ::-webkit-scrollbar-thumb { background: #B8AA93; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2F5241; }
+
+    .compare-wrap { position: relative; overflow: hidden; user-select: none; touch-action: none; }
+    .compare-before { position: absolute; inset: 0; overflow: hidden; }
+
+    input[type="range"].studio-slider {
+      -webkit-appearance: none; appearance: none; height: 5px; background: #D4C7B0; border-radius: 99px; outline: none;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%;
+      background: #2F5241; border: 2px solid #F6F1E5; box-shadow: 0 1px 4px rgba(0,0,0,0.3); cursor: pointer;
+    }
+
+    @keyframes inkPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.7; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    .ink-pulse { animation: inkPulse 1.4s ease-in-out infinite; }
+
+    @media print {
+      body { background: #FFF !important; color: #000 !important; }
+      header, footer, .no-print { display: none !important; }
+      main { padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+      .print-only { display: block !important; }
+      .print-avoid-break { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-bamboo/20 selection:text-ink">
+
+  <!-- TOAST THÔNG BÁO -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none no-print"></div>
+
+  <!-- MODAL CÀI ĐẶT API (TÙY CHỌN KHI MANG VỀ CHẠY OFFLINE TRÊN WINDOWS) -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 backdrop-blur-xs p-4 no-print">
+    <div class="bg-xuan-card border-2 border-ink-brown/30 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+      <button onclick="toggleSettingsModal(false)" class="absolute top-4 right-4 w-8 h-8 rounded-full hover:bg-xuan-dark flex items-center justify-center text-ink-muted hover:text-ink">✕</button>
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-ink-brown text-xuan font-serif font-bold flex items-center justify-center">⚙</div>
+        <div>
+          <h3 class="font-serif text-lg font-bold text-ink">Cài Đặt Kết Nối AI — Tây Nam Bộ Phái</h3>
+          <p class="text-xs text-ink-muted">Chạy mượt 100% Offline trên Windows • Hỗ trợ Gemini API & The Met API khi có mạng</p>
+        </div>
+      </div>
+      <div class="space-y-4 text-xs">
+        <div class="p-3.5 rounded-xl bg-bamboo/10 border border-bamboo/25 text-ink leading-relaxed">
+          <strong>Chế độ Cục Bộ (Offline):</strong> 20 mẫu Giới Tử Viên, Bảng Vẽ Phác Thảo, Động cơ Thủy Mặc 7 Giai Đoạn, Trình tạo Prompt tức thì, Kho 26+ tranh danh họa, Phân tích bố cục, 6 Phong Thư Pháp Họa Gia và 8 Hoạt họa bút pháp đều chạy độc lập không cần API Key.
+        </div>
+        <div>
+          <label class="block font-semibold text-ink mb-1.5">Gemini API Key (Tùy chọn khi mở file cục bộ trên Windows):</label>
+          <input type="password" id="user-api-key" placeholder="Dán API Key (AIza...) hoặc để trống nếu dùng trong bản Preview / Offline" class="w-full rounded-xl border border-bronze bg-xuan px-3.5 py-2.5 text-xs text-ink focus:outline-none focus:border-bamboo" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="clearApiKey()" class="px-4 py-2 rounded-xl border border-bronze text-ink-muted hover:bg-xuan-dark font-medium">Xóa khóa</button>
+          <button onclick="saveApiKey()" class="px-5 py-2 rounded-xl bg-bamboo hover:bg-bamboo-dark text-xuan font-semibold shadow-xs">Lưu cài đặt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIÊU ĐỀ IN BÁO CÁO PDF (CHỈ HIỆN KHI IN) -->
+  <div class="hidden print-only text-center border-b-2 border-ink-brown pb-3 mb-5">
+    <h1 class="font-serif text-2xl font-bold">Báo Cáo Phân Tích Cú Pháp Bố Cục — Tây Nam Bộ Phái</h1>
+    <p class="text-xs text-ink-muted mt-1">Đối chiếu Giới Tử Viên Họa Phổ • Lục Pháp Tạ Hách • Tam Viễn Pháp</p>
+  </div>
+
+  <!-- HEADER & ĐIỀU HƯỚNG 4 TAB CHÍNH -->
+  <header class="sticky top-0 z-40 bg-xuan-card/95 backdrop-blur-md border-b-2 border-ink-brown/20 shadow-xs no-print">
+    <div class="max-w-[1500px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Thương hiệu Tây Nam Bộ Phái -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-ink-brown text-xuan flex items-center justify-center relative shadow-sm border border-gold/40">
+          <span class="font-serif text-base font-bold tracking-tighter">西南</span>
+          <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-xs bg-seal text-[8px] text-xuan flex items-center justify-center font-serif">派</span>
+        </div>
+        <div class="hidden md:block">
+          <h1 class="font-serif text-base lg:text-lg font-bold tracking-tight text-ink leading-tight">Tây Nam Bộ Phái</h1>
+          <p class="text-[11px] text-ink-muted">Xưởng Tranh Thủy Mặc Giới Tử Viên & Thư Pháp Việt</p>
+        </div>
+      </div>
+
+      <!-- 4 Tab chính -->
+      <nav class="flex items-center gap-1 overflow-x-auto py-1">
+        <button id="btn-tab-1" onclick="switchMainTab('tab-1')" class="main-tab-btn px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-semibold transition whitespace-nowrap bg-bamboo text-xuan shadow-xs">
+          1. Xưởng Thủy Mặc & Vẽ Phác Thảo
+        </button>
+        <button id="btn-tab-2" onclick="switchMainTab('tab-2')" class="main-tab-btn px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-semibold transition whitespace-nowrap text-ink hover:bg-xuan-dark">
+          2. Phân Tích Cú Pháp Bố Cục
+        </button>
+        <button id="btn-tab-3" onclick="switchMainTab('tab-3')" class="main-tab-btn px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-semibold transition whitespace-nowrap text-ink hover:bg-xuan-dark">
+          3. Thư Pháp Việt (Phong Họa Gia)
+        </button>
+        <button id="btn-tab-4" onclick="switchMainTab('tab-4')" class="main-tab-btn px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-semibold transition whitespace-nowrap text-ink hover:bg-xuan-dark">
+          4. Kinh Điển, Danh Họa & Nguồn Học
+        </button>
+      </nav>
+
+      <!-- Nút Cài đặt API -->
+      <button onclick="toggleSettingsModal(true)" class="shrink-0 px-3 py-2 rounded-xl border border-ink-brown/25 bg-xuan hover:bg-xuan-dark text-xs font-semibold text-ink transition flex items-center gap-1.5" title="Cài đặt API">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="hidden lg:inline">Cài đặt API</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1500px] w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- ======================================================================= -->
+    <!-- TAB 1: XƯỞNG THỦY MẶC, VẼ PHÁC THẢO, PROMPT & ĐỀ XUẤT TRANH BÁM SÁT    -->
+    <!-- ======================================================================= -->
+    <section id="tab-1" class="main-panel space-y-6">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+
+        <!-- CỘT TRÁI (5 cột): 3 NGUỒN ĐẦU VÀO & ĐỘNG CƠ 7 GIAI ĐOẠN -->
+        <div class="xl:col-span-5 space-y-5">
+
+          <!-- Chọn 3 Nguồn Đầu Vào -->
+          <div class="bg-xuan-card border border-ink-brown/20 rounded-2xl p-4 shadow-xs space-y-3.5">
+            <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-xuan-dark text-[11px] sm:text-xs font-semibold">
+              <button id="src-btn-samples" onclick="switchInputSource('samples')" class="src-tab-btn py-2 px-2 rounded-lg bg-xuan-card text-ink shadow-xs transition">20 Mẫu Giới Tử Viên</button>
+              <button id="src-btn-upload" onclick="switchInputSource('upload')" class="src-tab-btn py-2 px-2 rounded-lg text-ink-muted hover:text-ink transition">Tải Ảnh Máy Tính</button>
+              <button id="src-btn-sketch" onclick="switchInputSource('sketch')" class="src-tab-btn py-2 px-2 rounded-lg text-ink-muted hover:text-ink transition">✏️ Vẽ Phác Thảo Nét</button>
+            </div>
+
+            <!-- NGUỒN A: 20 MẪU HỌC TẬP (4 TẬP GIỚI TỬ VIÊN) -->
+            <div id="src-panel-samples" class="src-panel space-y-3">
+              <div class="flex flex-wrap gap-1.5 text-[11px]" id="sample-filter-bar">
+                <button onclick="filterSamples('all')" data-cat="all" class="sample-cat-btn px-2.5 py-1 rounded-lg bg-bamboo text-xuan font-semibold">Tất cả (20)</button>
+                <button onclick="filterSamples('tap1')" data-cat="tap1" class="sample-cat-btn px-2.5 py-1 rounded-lg bg-xuan-dark text-ink font-medium">Tập 1: Sơn Thủy (4)</button>
+                <button onclick="filterSamples('tap2')" data-cat="tap2" class="sample-cat-btn px-2.5 py-1 rounded-lg bg-xuan-dark text-ink font-medium">Tập 2: Tứ Quân Tử (4)</button>
+                <button onclick="filterSamples('tap3')" data-cat="tap3" class="sample-cat-btn px-2.5 py-1 rounded-lg bg-xuan-dark text-ink font-medium">Tập 3: Hoa Điểu & Côn Trùng (5)</button>
+                <button onclick="filterSamples('tap4')" data-cat="tap4" class="sample-cat-btn px-2.5 py-1 rounded-lg bg-xuan-dark text-ink font-medium">Tập 4: Cầm Thú & Nhân Vật (7)</button>
+              </div>
+              <div id="gtv-sample-note" class="p-3 rounded-xl bg-gold/10 border border-gold/25 text-xs text-ink leading-relaxed"></div>
+              <div id="samples-grid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-2 gap-2.5 max-h-[280px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- NGUỒN B: TẢI ẢNH TỪ MÁY TÍNH WINDOWS -->
+            <div id="src-panel-upload" class="src-panel hidden space-y-3">
+              <label id="drop-zone" class="flex flex-col items-center justify-center border-2 border-dashed border-ink-brown/30 hover:border-bamboo rounded-2xl p-8 bg-xuan cursor-pointer transition text-center gap-2">
+                <svg class="w-10 h-10 text-bamboo" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                <span class="font-serif font-bold text-sm text-ink">Kéo thả hoặc bấm để chọn ảnh từ Windows</span>
+                <span class="text-xs text-ink-muted">Hỗ trợ JPG, PNG, WEBP — Xử lý trực tiếp Offline không tải lên máy chủ lạ</span>
+                <input type="file" id="ink-file-upload" accept="image/jpeg,image/png,image/webp" class="hidden" />
+              </label>
+            </div>
+
+            <!-- NGUỒN C: VẼ PHÁC THẢO NÉT (TẠO TRANH TỪ NÉT VẼ) -->
+            <div id="src-panel-sketch" class="src-panel hidden space-y-3 text-xs">
+              <!-- Chọn loại bút -->
+              <div class="grid grid-cols-5 gap-1">
+                <button onclick="setSketchTool('ink')" id="sk-tool-ink" class="sk-tool-btn py-1.5 px-1 rounded-lg bg-ink-brown text-xuan font-semibold text-[11px]">Bút Đậm</button>
+                <button onclick="setSketchTool('dry')" id="sk-tool-dry" class="sk-tool-btn py-1.5 px-1 rounded-lg bg-xuan-dark text-ink font-medium text-[11px]">Phi Bạch</button>
+                <button onclick="setSketchTool('wash')" id="sk-tool-wash" class="sk-tool-btn py-1.5 px-1 rounded-lg bg-xuan-dark text-ink font-medium text-[11px]">Mực Loang</button>
+                <button onclick="setSketchTool('chusa')" id="sk-tool-chusa" class="sk-tool-btn py-1.5 px-1 rounded-lg bg-xuan-dark text-seal font-semibold text-[11px]">Chu Sa</button>
+                <button onclick="setSketchTool('eraser')" id="sk-tool-eraser" class="sk-tool-btn py-1.5 px-1 rounded-lg bg-xuan-dark text-ink font-medium text-[11px]">Tẩy</button>
+              </div>
+
+              <!-- Cỡ nét, độ đậm, lưới gợi ý -->
+              <div class="grid grid-cols-3 gap-2 items-center">
+                <div>
+                  <div class="flex justify-between text-[11px] mb-0.5"><span class="text-ink-muted">Cỡ nét</span><strong id="val-sk-size">10px</strong></div>
+                  <input type="range" id="sl-sk-size" min="2" max="48" value="10" oninput="document.getElementById('val-sk-size').textContent=this.value+'px'" class="studio-slider w-full" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-[11px] mb-0.5"><span class="text-ink-muted">Đậm mực</span><strong id="val-sk-alpha">90%</strong></div>
+                  <input type="range" id="sl-sk-alpha" min="15" max="100" value="90" oninput="document.getElementById('val-sk-alpha').textContent=this.value+'%'" class="studio-slider w-full" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-ink-muted mb-0.5">Lưới gợi ý</label>
+                  <select id="sk-grid-mode" onchange="redrawSketchCanvas()" class="w-full rounded-lg border border-bronze bg-xuan px-1.5 py-1 text-[11px]">
+                    <option value="none">Không lưới</option>
+                    <option value="tamvien">Tam Viễn Pháp</option>
+                    <option value="thirds">Quy tắc 1/3</option>
+                    <option value="chuchi">Khí mạch Chữ Chi</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Gợi ý phác nét nhanh -->
+              <div>
+                <span class="text-[11px] font-semibold text-ink-muted block mb-1">Gợi ý khung phác nét nhanh (để vẽ bồi thêm):</span>
+                <div class="flex flex-wrap gap-1">
+                  <button onclick="loadSketchGuide('nui_thuyen')" class="px-2 py-1 rounded bg-xuan-dark hover:bg-bamboo hover:text-xuan text-[11px] font-medium">Núi & Thuyền</button>
+                  <button onclick="loadSketchGuide('canh_truc')" class="px-2 py-1 rounded bg-xuan-dark hover:bg-bamboo hover:text-xuan text-[11px] font-medium">Cành Trúc</button>
+                  <button onclick="loadSketchGuide('ca_chep')" class="px-2 py-1 rounded bg-xuan-dark hover:bg-bamboo hover:text-xuan text-[11px] font-medium">Cá Chép</button>
+                  <button onclick="loadSketchGuide('ho_hason')" class="px-2 py-1 rounded bg-xuan-dark hover:bg-bamboo hover:text-xuan text-[11px] font-medium">Hổ Hạ Sơn</button>
+                  <button onclick="loadSketchGuide('dai_bang')" class="px-2 py-1 rounded bg-xuan-dark hover:bg-bamboo hover:text-xuan text-[11px] font-medium">Đại Bàng</button>
+                  <button onclick="loadSketchGuide('hoa_sen')" class="px-2 py-1 rounded bg-xuan-dark hover:bg-bamboo hover:text-xuan text-[11px] font-medium">Hoa Sen</button>
+                </div>
+              </div>
+
+              <!-- Bảng vẽ Canvas phác thảo -->
+              <div class="relative rounded-xl border-2 border-ink-brown/25 bg-[#F8F4EA] overflow-hidden">
+                <canvas id="sketch-canvas" width="800" height="600" class="w-full aspect-[4/3] block cursor-crosshair touch-none"></canvas>
+              </div>
+
+              <!-- Công cụ bảng vẽ & nút Chuyển thành Tranh Thủy Mặc -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex gap-1.5">
+                  <button onclick="undoSketch()" class="px-3 py-1.5 rounded-lg border border-bronze bg-xuan hover:bg-xuan-dark font-semibold">↩ Hoàn tác</button>
+                  <button onclick="clearSketch()" class="px-3 py-1.5 rounded-lg border border-seal/30 bg-seal/10 text-seal hover:bg-seal hover:text-xuan font-semibold">🗑 Xóa bảng</button>
+                </div>
+                <button onclick="generateInkWithAI(true)" class="flex-1 py-2 px-3 rounded-xl bg-seal hover:bg-seal-dark text-xuan font-bold shadow-xs transition">
+                  ✨ Tạo Thủy Mặc AI Từ Nét Vẽ Này
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bảng Tạo Tranh Thủy Mặc (AI & Cục Bộ) + Hộp Prompt Tinh Gọn -->
+          <div class="bg-xuan-card border border-ink-brown/20 rounded-2xl p-4 shadow-xs space-y-3.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-serif font-bold text-sm sm:text-base text-ink">Tạo Tranh Thủy Mặc (AI & Cục Bộ)</h2>
+              <span id="active-source-label" class="px-2 py-0.5 rounded-md bg-gold/15 text-gold text-[10px] font-bold">Nguồn: Mẫu Giới Tử Viên</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block font-semibold text-ink-muted mb-1">Phong cách Thủy Mặc</label>
+                <select id="ink-style" onchange="generateStandardPrompts(); scheduleLocalInkRender()" class="w-full rounded-xl border border-bronze bg-xuan px-2.5 py-2 font-medium">
+                  <option value="bactong">Sơn Thủy (Shanshui)</option>
+                  <option value="tayi">Tả Ý Phóng Khoáng (Xieyi)</option>
+                  <option value="congbut">Công Bút Tinh Tế (Gongbi)</option>
+                  <option value="batmac">Tứ Quân Tử / Bát Mặc</option>
+                  <option value="mocban">Mặc Khắc Giới Tử Viên</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-ink-muted mb-1">Chủ đề (đối chiếu Danh họa & Thơ)</label>
+                <select id="ink-subject" onchange="updateRelatedPaintings(); generateStandardPrompts();" class="w-full rounded-xl border border-bronze bg-xuan px-2.5 py-2 font-medium">
+                  <option value="son_thuy">Sơn Thủy (Núi Non & Sông Nước)</option>
+                  <option value="ho">Hổ (Mãnh Hổ)</option>
+                  <option value="trau">Trâu (Mục Đồng & Trâu Nước)</option>
+                  <option value="de">Dê (Đàn Dê Núi)</option>
+                  <option value="dai_bang">Chim Đại Bàng (Hùng Ưng)</option>
+                  <option value="ca_chep">Cá Chép (Lý Ngư)</option>
+                  <option value="tom">Tôm Thủy Mặc</option>
+                  <option value="con_trung">Côn Trùng (Bọ Ngựa, Chuồn Chuồn, Bướm, Dế)</option>
+                  <option value="hoa_sen">Hoa Sen (Hà Hoa)</option>
+                  <option value="tu_quan_tu">Mai - Lan - Cúc - Trúc</option>
+                  <option value="hac_chim">Hạc & Cầm Điểu</option>
+                  <option value="nhan_vat">Nhân Vật (Ngư Ông / Sĩ Nhân)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- HAI NÚT TẠO TRANH CHÍNH NỔI BẬT -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              <button onclick="generateInkWithAI()" id="btn-generate-ai" class="py-2.5 px-4 rounded-xl bg-seal hover:bg-seal-dark text-xuan font-bold shadow-sm transition flex items-center justify-center gap-1.5">
+                <span>✨ Tạo Thủy Mặc Bằng AI</span>
+              </button>
+              <button onclick="runLocalInkPipeline()" class="py-2.5 px-4 rounded-xl bg-bamboo hover:bg-bamboo-dark text-xuan font-semibold shadow-xs transition flex items-center justify-center gap-1.5">
+                <span>⚡ Tạo Nhanh Cục Bộ (Offline)</span>
+              </button>
+            </div>
+
+            <!-- HỘP PROMPT THỦY MẶC TINH GỌN -->
+            <div class="p-3 rounded-xl bg-xuan border border-bronze/80 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="font-bold text-ink text-xs">Prompt Thủy Mặc</span>
+                <div class="flex items-center gap-1">
+                  <div class="inline-flex rounded-lg bg-xuan-dark p-0.5 text-[10px] font-bold">
+                    <button id="pr-lang-en" onclick="setPromptLang('en')" class="px-2 py-0.5 rounded-md bg-xuan-card text-ink shadow-2xs">EN</button>
+                    <button id="pr-lang-vi" onclick="setPromptLang('vi')" class="px-2 py-0.5 rounded-md text-ink-muted">VI</button>
+                  </div>
+                  <button onclick="runGeminiSketchPrompt()" id="btn-gemini-prompt" class="px-2 py-1 rounded-lg bg-ink-brown hover:bg-ink text-xuan text-[10px] font-semibold transition">🪄 AI Gợi Ý</button>
+                  <button onclick="copyTextFromId('out-prompt-main')" class="px-2 py-1 rounded-lg border border-bronze bg-xuan-card hover:bg-xuan-dark text-ink text-[10px] font-semibold">📋 Chép</button>
+                </div>
+              </div>
+              <textarea id="out-prompt-main" rows="3" class="w-full rounded-lg border border-bronze bg-xuan-card p-2 text-[11px] leading-relaxed focus:outline-none focus:border-bamboo" placeholder="Prompt sẽ tự động tạo theo ảnh hoặc nét phác thảo..."></textarea>
+              <details class="text-[11px] text-ink-muted">
+                <summary class="cursor-pointer font-semibold hover:text-ink select-none">Tùy chọn nâng cao (Khóa bố cục 100% & Từ loại trừ)</summary>
+                <div class="pt-2 space-y-2">
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-bamboo">
+                    <input type="checkbox" id="pr-strict-lock" checked onchange="generateStandardPrompts()" class="accent-bamboo w-3.5 h-3.5" />
+                    <span>Khóa bố cục gốc / nét phác thảo 100%</span>
+                  </label>
+                  <input type="text" id="out-prompt-neg" class="w-full rounded-lg border border-bronze bg-xuan-card px-2 py-1.5 text-[10px] text-ink" value="3D render, CGI, oil painting, photograph, neon colors, text, signature, watermark, frame" />
+                </div>
+              </details>
+            </div>
+
+            <!-- THU GỌN THANH TRƯỢT BỘ LỌC CỤC BỘ -->
+            <details class="p-3 rounded-xl bg-xuan border border-bronze/70 text-xs">
+              <summary class="cursor-pointer font-semibold text-ink flex items-center justify-between select-none">
+                <span>🎛️ Tinh chỉnh bộ lọc Cục Bộ (7 Giai Đoạn)</span>
+                <span class="text-[10px] text-bamboo font-normal">Bấm để mở rộng</span>
+              </summary>
+              <div class="pt-3 space-y-2.5">
+                <div class="grid grid-cols-2 gap-x-4 gap-y-2.5">
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-ink-muted">Nét bút (XDoG)</span><strong id="val-stroke">65%</strong></div>
+                    <input type="range" id="sl-stroke" min="10" max="100" value="65" oninput="updateSliderLabel('val-stroke', this.value); scheduleLocalInkRender()" class="studio-slider w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-ink-muted">Loang ướt (Wet Ink)</span><strong id="val-bleed">50%</strong></div>
+                    <input type="range" id="sl-bleed" min="0" max="100" value="50" oninput="updateSliderLabel('val-bleed', this.value); scheduleLocalInkRender()" class="studio-slider w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-ink-muted">Độ xước Phi Bạch</span><strong id="val-dry">45%</strong></div>
+                    <input type="range" id="sl-dry" min="0" max="100" value="45" oninput="updateSliderLabel('val-dry', this.value); scheduleLocalInkRender()" class="studio-slider w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-ink-muted">Lưu Bạch / Sương mù</span><strong id="val-mist">38%</strong></div>
+                    <input type="range" id="sl-mist" min="0" max="100" value="38" oninput="updateSliderLabel('val-mist', this.value); scheduleLocalInkRender()" class="studio-slider w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-ink-muted">Vân Giấy Tuyên</span><strong id="val-paper">52%</strong></div>
+                    <input type="range" id="sl-paper" min="0" max="100" value="52" oninput="updateSliderLabel('val-paper', this.value); scheduleLocalInkRender()" class="studio-slider w-full" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span class="text-ink-muted">Sắc Chu Sa / Khoáng</span><strong id="val-mineral">50%</strong></div>
+                    <input type="range" id="sl-mineral" min="0" max="100" value="50" oninput="updateSliderLabel('val-mineral', this.value); scheduleLocalInkRender()" class="studio-slider w-full" />
+                  </div>
+                </div>
+                <div class="text-right">
+                  <button onclick="resetInkSliders()" class="text-[11px] text-bamboo hover:underline font-semibold">Khôi phục mặc định</button>
+                </div>
+              </div>
+            </details>
+
+            <div class="flex items-center justify-between pt-1 border-t border-bronze/60">
+              <label class="inline-flex items-center gap-2 cursor-pointer font-medium text-ink">
+                <input type="checkbox" id="ink-seal-toggle" onchange="scheduleLocalInkRender()" class="accent-seal w-4 h-4" />
+                <span>Đóng Triện Đỏ "Tây Nam" (Tùy chọn)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI (7 cột): KHUNG XEM TRANH SO SÁNH -->
+        <div class="xl:col-span-7 space-y-5">
+          <!-- Khung kết quả & So sánh Trước/Sau -->
+          <div class="bg-xuan-card border border-ink-brown/20 rounded-2xl p-4 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="ink-engine-badge" class="px-2.5 py-1 rounded-lg bg-bamboo/15 text-bamboo text-[11px] font-bold">Động cơ Cục Bộ 7 Giai Đoạn</span>
+                <span id="ink-render-time" class="text-[11px] text-ink-muted">Sẵn sàng</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="exportCanvasPNG('ink-result-canvas', 'tay_nam_bo_phai_thuy_mac')" class="px-3 py-1.5 rounded-xl border border-bronze bg-xuan hover:bg-xuan-dark text-xs font-semibold">⬇️ Tải Ảnh PNG</button>
+                <button onclick="sendInkToCalligraphy()" class="px-3 py-1.5 rounded-xl border border-gold/40 bg-gold/15 hover:bg-gold hover:text-xuan text-xs font-semibold">✒️ Ghép Thư Pháp Việt →</button>
+                <button onclick="switchMainTab('tab-2')" class="px-3 py-1.5 rounded-xl bg-seal hover:bg-seal-dark text-xuan text-xs font-semibold">Phân Tích Bố Cục →</button>
+              </div>
+            </div>
+
+            <div class="relative min-h-[380px] sm:min-h-[500px] rounded-xl bg-xuan border border-bronze overflow-hidden flex items-center justify-center p-2">
+              <!-- Lớp chờ tạo ảnh AI (Giọt mực lan tỏa) -->
+              <div id="ai-ink-loading" class="hidden absolute inset-0 z-30 bg-xuan/90 backdrop-blur-xs flex flex-col items-center justify-center gap-3 text-center p-6">
+                <div class="w-14 h-14 rounded-full bg-ink-brown/90 text-xuan flex items-center justify-center text-2xl ink-pulse shadow-lg border-2 border-gold/50">墨</div>
+                <div class="font-serif font-bold text-base text-ink" id="ai-loading-title">Gemini AI đang họa Tranh Thủy Mặc...</div>
+                <p class="text-xs text-ink-muted max-w-sm">Đang giữ sát bố cục gốc, thấm mực lên giấy Tuyên và tạo khoảng Lưu Bạch tự nhiên.</p>
+              </div>
+
+              <div id="ink-compare-box" class="compare-wrap relative w-full max-w-[780px] aspect-[4/3] rounded-lg shadow-inner bg-xuan-dark/50">
+                <canvas id="ink-result-canvas" width="800" height="600" class="w-full h-full object-contain block"></canvas>
+                <div id="ink-compare-before" class="compare-before" style="width: 30%;">
+                  <canvas id="ink-source-canvas" width="800" height="600" class="h-full max-w-none block"></canvas>
+                </div>
+                <span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded bg-ink/75 text-xuan text-[10px] font-semibold pointer-events-none">Ảnh / Nét Phác Gốc</span>
+                <span class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded bg-bamboo/90 text-xuan text-[10px] font-semibold pointer-events-none">Tranh Thủy Mặc</span>
+                <div id="ink-compare-line" class="absolute top-0 bottom-0 w-0.5 bg-seal shadow-md pointer-events-none z-10" style="left: 30%;">
+                  <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-seal text-xuan text-xs flex items-center justify-center shadow-lg border-2 border-xuan">↔</div>
+                </div>
+                <input type="range" id="ink-split-range" min="0" max="100" value="30" oninput="updateInkSplit(this.value)" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KHU VỰC ĐỀ XUẤT TRANH DANH HỌA BÁM SÁT CHỦ ĐỀ (NGAY DƯỚI KẾT QUẢ TAB 1) -->
+      <div class="bg-xuan-card border-2 border-ink-brown/20 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-bronze pb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-seal">Đối Chiếu Nguồn Tin Cậy Theo Chủ Đề Bức Tranh Vừa Tạo</span>
+            <h3 class="font-serif text-lg font-bold text-ink">Tranh Kinh Điển Bám Sát Chủ Đề & Nguồn Tham Khảo Tin Cậy</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="fetchMetMuseumCC0()" id="btn-met-api" class="px-3.5 py-2 rounded-xl bg-bamboo hover:bg-bamboo-dark text-xuan text-xs font-semibold shadow-xs transition">
+              🏛️ Tra Cứu Thêm Tranh Gốc CC0 Từ The Met Museum (Trực Tuyến)
+            </button>
+            <button onclick="runGeminiDetectSubject()" id="btn-gemini-detect" class="px-3.5 py-2 rounded-xl bg-ink-brown hover:bg-ink text-xuan text-xs font-semibold shadow-xs transition">
+              🧠 Gemini AI Nhận Diện Chủ Đề & Đề Xuất Danh Họa
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Tác phẩm kinh điển khớp sát nhất từ CSDL 26+ tác phẩm -->
+        <div id="related-paintings-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+        <!-- Kết quả trực tuyến từ The Met Museum Open Access API -->
+        <div id="met-api-section" class="hidden pt-3 border-t border-bronze/70 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-serif font-bold text-sm text-bamboo">Ảnh Thật Public Domain (CC0) Trực Tuyến Từ The Met Museum</h4>
+            <span id="met-api-status" class="text-[11px] text-ink-muted"></span>
+          </div>
+          <div id="met-api-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- TAB 2: PHÂN TÍCH CÚ PHÁP BỐ CỤC (TAM VIỄN PHÁP & LỤC PHÁP TẠ HÁCH)     -->
+    <!-- ======================================================================= -->
+    <section id="tab-2" class="main-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-bronze pb-4 no-print">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-bamboo">Đo Đạc Điểm Ảnh Thực Tế • Lục Pháp Tạ Hách • Tam Viễn Pháp</span>
+          <h2 class="font-serif text-2xl font-bold text-ink mt-0.5">Phân Tích Cú Pháp Bố Cục Tranh Thủy Mặc</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="runInkAICritique()" class="px-3.5 py-2 rounded-xl bg-bamboo hover:bg-bamboo-dark text-xuan text-xs font-semibold shadow-xs transition">
+            🧠 Chuyên Gia AI Luận Giải
+          </button>
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl border border-bronze bg-xuan-card hover:bg-xuan-dark text-ink text-xs font-semibold transition">
+            🖨️ Xuất Báo Cáo PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <!-- Cột trái: Khung ảnh phân tích + Lớp phủ tương tác -->
+        <div class="xl:col-span-7 bg-xuan-card border border-ink-brown/20 rounded-2xl p-4 shadow-xs space-y-3 print-avoid-break">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs no-print">
+            <div class="flex flex-wrap gap-3">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-bamboo">
+                <input type="checkbox" id="ov-sanyuan" checked onchange="drawInkAnalysisOverlays()" class="accent-bamboo w-4 h-4" />
+                <span>Lưới Tam Viễn Pháp</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-seal">
+                <input type="checkbox" id="ov-qiflow" checked onchange="drawInkAnalysisOverlays()" class="accent-seal w-4 h-4" />
+                <span>Khí Mạch Chữ Chi (之)</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-ink">
+                <input type="checkbox" id="ov-heatmap" onchange="drawInkAnalysisOverlays()" class="accent-ink w-4 h-4" />
+                <span>Bản Đồ Nhiệt Hư – Thực</span>
+              </label>
+            </div>
+            <span id="detected-layout-badge" class="px-2.5 py-1 rounded-lg bg-gold/15 text-gold font-bold text-[11px]">Cân Bằng Hư Thực</span>
+          </div>
+          <div class="rounded-xl bg-xuan border border-bronze overflow-hidden flex items-center justify-center p-2 min-h-[340px]">
+            <canvas id="ink-analysis-canvas" width="800" height="600" class="max-w-full max-h-[520px] object-contain rounded-lg"></canvas>
+          </div>
+        </div>
+
+        <!-- Cột phải: Thông số Ngũ Sắc Mặc & Cân bằng khối -->
+        <div class="xl:col-span-5 space-y-4 print-avoid-break">
+          <div class="bg-xuan-card border border-ink-brown/20 rounded-2xl p-4 shadow-xs space-y-3 text-xs">
+            <h3 class="font-serif font-bold text-base text-ink">Phân Tầng Ngũ Sắc Mặc (5 Sắc Độ Mực)</h3>
+            <div id="five-ink-bars" class="space-y-2.5"></div>
+            <div id="ink-liubai-summary" class="p-3 rounded-xl bg-bamboo/10 border border-bamboo/25 text-ink leading-relaxed"></div>
+          </div>
+
+          <div class="bg-xuan-card border border-ink-brown/20 rounded-2xl p-4 shadow-xs space-y-3 text-xs">
+            <h3 class="font-serif font-bold text-base text-ink">Cân Bằng Khối Mực & Trọng Tâm Thị Giác</h3>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2.5 rounded-xl bg-xuan border border-bronze/70">
+                <div class="text-[10px] text-ink-muted">Trái / Phải</div>
+                <div id="metric-lr" class="font-serif font-bold text-sm text-ink mt-0.5">50% / 50%</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-xuan border border-bronze/70">
+                <div class="text-[10px] text-ink-muted">Trên / Dưới</div>
+                <div id="metric-tb" class="font-serif font-bold text-sm text-ink mt-0.5">50% / 50%</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-xuan border border-bronze/70">
+                <div class="text-[10px] text-ink-muted">Trọng Tâm (X, Y)</div>
+                <div id="metric-com" class="font-serif font-bold text-sm text-seal mt-0.5">(50%, 50%)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Luận giải Lục Pháp Tạ Hách -->
+      <div class="bg-xuan-card border border-ink-brown/20 rounded-2xl p-5 shadow-xs space-y-3 print-avoid-break">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-serif font-bold text-base text-ink">Luận Giải Cú Pháp Theo Lục Pháp Tạ Hách & Giới Tử Viên</h3>
+          <span id="ink-critique-source" class="px-2.5 py-1 rounded-lg bg-xuan-dark text-ink-muted text-[11px] font-semibold">Phân tích Cục bộ (Offline)</span>
+        </div>
+        <div id="ink-critique-body"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- TAB 3: THƯ PHÁP VIỆT (PHONG HỌA GIA, KHO THƠ PHÚ & NGUỒN VIỆT TIN CẬY)  -->
+    <!-- ======================================================================= -->
+    <section id="tab-3" class="main-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-bronze pb-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-seal">6 Phong Họa Gia Việt • Kho Thơ Phú Nổi Tiếng • Không Xướng Tên</span>
+          <h2 class="font-serif text-2xl font-bold text-ink mt-0.5">Thư Pháp Việt (Phong Họa Gia & Thơ Phú)</h2>
+        </div>
+        <div class="inline-flex flex-wrap rounded-xl bg-xuan-dark p-1 text-xs font-semibold self-start gap-0.5">
+          <button id="sub-cal-poem" onclick="switchCalSubTab('cal-poem')" class="cal-sub-btn px-3 py-2 rounded-lg text-ink-muted hover:text-ink transition">📜 Kho Thơ Phú & Tự Đề Xuất</button>
+          <button id="sub-cal-a" onclick="switchCalSubTab('cal-a')" class="cal-sub-btn px-3 py-2 rounded-lg bg-xuan-card text-ink shadow-xs transition">✍️ Sáng Tác & Soi Nét</button>
+          <button id="sub-cal-b" onclick="switchCalSubTab('cal-b')" class="cal-sub-btn px-3 py-2 rounded-lg text-ink-muted hover:text-ink transition">🖌️ Tập Viết Bút Lông</button>
+          <button id="sub-cal-c" onclick="switchCalSubTab('cal-c')" class="cal-sub-btn px-3 py-2 rounded-lg text-ink-muted hover:text-ink transition">📐 Phân Tích & Nguồn Việt</button>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 3.0: KHO THƠ PHÚ NỔI TIẾNG TIẾNG VIỆT & TỰ ĐỀ XUẤT -->
+      <div id="cal-poem" class="cal-sub-panel hidden space-y-5">
+        <div class="bg-xuan-card border-2 border-ink-brown/20 rounded-2xl p-4 sm:p-5 shadow-xs space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-bronze pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-bamboo">Thi Họa Nhất Thể • Nguồn Thi Viện & Wikisource</span>
+              <h3 class="font-serif text-lg font-bold text-ink">Kho Thơ Phú Nổi Tiếng Tiếng Việt Theo Chủ Đề</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="autoRecommendPoems()" class="px-3.5 py-2 rounded-xl bg-seal hover:bg-seal-dark text-xuan text-xs font-bold shadow-xs transition">
+                ✨ Tự Đề Xuất Theo Tranh Đang Vẽ
+              </button>
+              <button onclick="runGeminiRecommendPoems()" id="btn-ai-poem" class="px-3.5 py-2 rounded-xl bg-ink-brown hover:bg-ink text-xuan text-xs font-semibold shadow-xs transition">
+                🤖 AI Đề Xuất Thơ Phú Phù Hợp
+              </button>
+            </div>
+          </div>
+
+          <!-- Khu vực hiển thị kết quả Tự Đề Xuất / AI Đề Xuất -->
+          <div id="poem-recommend-box" class="hidden p-4 rounded-xl bg-bamboo/10 border border-bamboo/25 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 id="poem-recommend-title" class="font-serif font-bold text-sm text-bamboo">Đề xuất thơ phú hòa hợp với tranh đang vẽ</h4>
+              <button onclick="document.getElementById('poem-recommend-box').classList.add('hidden')" class="text-xs text-ink-muted hover:text-ink">Đóng ✕</button>
+            </div>
+            <div id="poem-recommend-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- Bộ lọc 6 Chủ Đề Thơ Phú -->
+          <div class="flex flex-wrap gap-1.5 text-xs" id="poem-cat-bar">
+            <button onclick="filterPoems('all')" data-pcat="all" class="pcat-btn px-3 py-1.5 rounded-lg bg-bamboo text-xuan font-semibold">Tất cả (24)</button>
+            <button onclick="filterPoems('sonthuy')" data-pcat="sonthuy" class="pcat-btn px-3 py-1.5 rounded-lg bg-xuan-dark text-ink font-medium">Sơn Thủy & Thiên Nhiên</button>
+            <button onclick="filterPoems('tuquantu')" data-pcat="tuquantu" class="pcat-btn px-3 py-1.5 rounded-lg bg-xuan-dark text-ink font-medium">Tứ Quân Tử & Hoa Sen</button>
+            <button onclick="filterPoems('chikhi')" data-pcat="chikhi" class="pcat-btn px-3 py-1.5 rounded-lg bg-xuan-dark text-ink font-medium">Chí Khí & Cầm Thú</button>
+            <button onclick="filterPoems('thien')" data-pcat="thien" class="pcat-btn px-3 py-1.5 rounded-lg bg-xuan-dark text-ink font-medium">Thiền Đạo & Tâm An</button>
+            <button onclick="filterPoems('mientay')" data-pcat="mientay" class="pcat-btn px-3 py-1.5 rounded-lg bg-xuan-dark text-ink font-medium">Miền Tây & Nam Bộ</button>
+            <button onclick="filterPoems('hieudao')" data-pcat="hieudao" class="pcat-btn px-3 py-1.5 rounded-lg bg-xuan-dark text-ink font-medium">Hiếu Đạo & Chúc Phúc</button>
+          </div>
+
+          <!-- Lưới 24 Thẻ Thơ Phú -->
+          <div id="poems-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 3A: SÁNG TÁC & SOI ĐƯỜNG NÉT HỌA GIA -->
+      <div id="cal-a" class="cal-sub-panel grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <div class="xl:col-span-5 space-y-4">
+          <div class="bg-xuan-card border border-ink-brown/20 rounded-2xl p-4 shadow-xs space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-ink">1. Chọn 6 Phong Thư Pháp Họa Gia Việt Nam:</span>
+              <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-ink-brown hover:bg-bamboo text-xuan text-[11px] font-semibold transition shrink-0">
+                📂 Nạp phông (.ttf/.otf)
+                <input type="file" id="custom-font-upload" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
+              </label>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5" id="vn-style-buttons"></div>
+            <div id="custom-font-badge" class="hidden px-3 py-1.5 rounded-lg bg-bamboo/15 text-bamboo text-[11px] font-semibold flex items-center justify-between">
+              <span id="custom-font-name"></span>
+              <button onclick="clearCustomFont()" class="text-seal hover:underline ml-2">Gỡ</button>
+            </div>
+            <div id="vn-style-secret" class="p-3 rounded-xl bg-gold/10 border border-gold/25 text-xs text-ink leading-relaxed"></div>
+          </div>
+
+          <div class="bg-xuan-card border border-ink-brown/20 rounded-2xl p-4 shadow-xs space-y-3 text-xs">
+            <div class="flex flex-wrap gap-1.5" id="cal-presets-bar"></div>
+            <div>
+              <label class="block font-semibold text-ink-muted mb-1">Chữ Chính / Nội Dung Thư Pháp</label>
+              <textarea id="cal-text" rows="2" oninput="renderCalligraphyCanvas()" class="w-full rounded-xl border border-bronze bg-xuan px-3 py-2 text-sm font-serif font-bold text-ink focus:outline-none focus:border-bamboo">Tâm</textarea>
+            </div>
+            <div>
+              <label class="block font-semibold text-ink-muted mb-1">Câu Chú Giải (chỉ hiện ở bố cục Đại Tự + Câu Chú Giải)</label>
+              <input type="text" id="cal-subtext" value="Tĩnh tại giữa dòng đời vạn biến" oninput="renderCalligraphyCanvas()" class="w-full rounded-xl border border-bronze bg-xuan px-3 py-2 text-xs text-ink focus:outline-none focus:border-bamboo" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block font-semibold text-ink-muted mb-1">5 Bố Cục Chữ Việt</label>
+                <select id="cal-layout" onchange="renderCalligraphyCanvas()" class="w-full rounded-xl border border-bronze bg-xuan px-2.5 py-2 font-medium">
+                  <option value="daitu_chugiai">Chữ Đại Tự + Câu Chú Giải</option>
+                  <option value="cuondoc">Cuốn Dọc Truyền Thống</option>
+                  <option value="hoanhphi">Hoành Phi Ngang</option>
+                  <option value="ink_merge">Tự Do Trên Nền Tranh Thủy Mặc (Tab 1)</option>
+                  <option value="soinet">Chế Độ Soi Đường Nét Họa Gia</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-ink-muted mb-1">Chất Liệu Giấy</label>
+                <select id="cal-paper" onchange="renderCalligraphyCanvas()" class="w-full rounded-xl border border-bronze bg-xuan px-2.5 py-2 font-medium">
+                  <option value="xuan">Giấy Tuyên Trắng</option>
+                  <option value="giaydo">Giấy Dó Cổ</option>
+                  <option value="giaydieu">Giấy Điều Đỏ</option>
+                  <option value="xuyenchi">Giấy Xuyến Chỉ Vàng</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-2 pt-1">
+              <div>
+                <div class="flex justify-between mb-0.5"><span class="text-ink-muted">Cỡ chữ</span><strong id="val-cal-size">126px</strong></div>
+                <input type="range" id="sl-cal-size" min="36" max="200" value="126" oninput="document.getElementById('val-cal-size').textContent=this.value+'px'; renderCalligraphyCanvas()" class="studio-slider w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-0.5"><span class="text-ink-muted">Độ đậm mực</span><strong id="val-cal-ink">92%</strong></div>
+                <input type="range" id="sl-cal-ink" min="35" max="100" value="92" oninput="updateSliderLabel('val-cal-ink', this.value); renderCalligraphyCanvas()" class="studio-slider w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-0.5"><span class="text-ink-muted">Vị trí Ngang (X)</span><strong id="val-cal-x">50%</strong></div>
+                <input type="range" id="sl-cal-x" min="15" max="85" value="50" oninput="updateSliderLabel('val-cal-x', this.value); renderCalligraphyCanvas()" class="studio-slider w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-0.5"><span class="text-ink-muted">Vị trí Dọc (Y)</span><strong id="val-cal-y">46%</strong></div>
+                <input type="range" id="sl-cal-y" min="15" max="85" value="46" oninput="updateSliderLabel('val-cal-y', this.value); renderCalligraphyCanvas()" class="studio-slider w-full" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2 border-t border-bronze/60">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold text-bamboo">
+                <input type="checkbox" id="cal-anatomy-toggle" onchange="renderCalligraphyCanvas()" class="accent-bamboo w-4 h-4" />
+                <span>🔍 Soi Đường Nét (Mễ Tự Cách, Khởi-Hành-Thu & Dấu Thanh)</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium text-ink">
+                <input type="checkbox" id="cal-seal-toggle" onchange="renderCalligraphyCanvas()" class="accent-seal w-4 h-4" />
+                <span>Đóng Triện Đỏ "Tây Nam"</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="xl:col-span-7 bg-xuan-card border border-ink-brown/20 rounded-2xl p-4 shadow-xs flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="cal-active-style-badge" class="px-2.5 py-1 rounded-lg bg-bamboo/15 text-bamboo text-[11px] font-bold">Phong Lão Trọc</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="exportCanvasPNG('cal-canvas', 'tay_nam_bo_phai_thu_phap')" class="px-3 py-1.5 rounded-xl border border-bronze bg-xuan hover:bg-xuan-dark text-xs font-semibold">⬇️ Tải Tranh PNG</button>
+              <button onclick="switchCalSubTab('cal-b')" class="px-3 py-1.5 rounded-xl bg-bamboo text-xuan text-xs font-semibold">🖌️ Tập Viết Chữ Này →</button>
+              <button onclick="switchCalSubTab('cal-c')" class="px-3 py-1.5 rounded-xl bg-seal text-xuan text-xs font-semibold">📐 Phân Tích & Nguồn Việt →</button>
+            </div>
+          </div>
+          <div class="relative flex-1 min-h-[380px] sm:min-h-[500px] rounded-xl bg-xuan border border-bronze overflow-hidden flex items-center justify-center p-2">
+            <canvas id="cal-canvas" width="900" height="620" class="max-w-full max-h-full object-contain rounded-lg shadow-sm"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 3B: TẬP VIẾT BÚT LÔNG & ĐỒ NÉT MỜ (TRACING GUIDE) -->
+      <div id="cal-b" class="cal-sub-panel hidden grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <div class="xl:col-span-4 space-y-4 text-xs">
+          <div class="bg-xuan-card border border-ink-brown/20 rounded-2xl p-4 shadow-xs space-y-3.5">
+            <h3 class="font-serif font-bold text-base text-ink">Tập Viết Bút Lông & Đồ Nét Mờ</h3>
+            <div>
+              <label class="block font-semibold text-ink-muted mb-1">Chọn Bài Tập Mẫu Mờ (Tracing Guide)</label>
+              <select id="prac-lesson" onchange="renderPracticeCanvas()" class="w-full rounded-xl border border-bronze bg-xuan px-3 py-2 font-semibold text-ink">
+                <option value="tam">Bài 1: Đại Tự "Tâm"</option>
+                <option value="nhan">Bài 2: Đại Tự "Nhẫn"</option>
+                <option value="an">Bài 3: Đại Tự "An"</option>
+                <option value="duc">Bài 4: Đại Tự "Đức"</option>
+                <option value="phuc">Bài 5: Đại Tự "Phúc"</option>
+                <option value="tinh">Bài 6: Đại Tự "Tĩnh"</option>
+                <option value="user_text">Đồ theo chữ đang soạn ở Tab Sáng Tác</option>
+                <option value="blank">Giấy trắng lưới Mễ Tự Cách (Tự do)</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-ink-muted">Cỡ ngòi bút lông</span><strong id="val-brush-size">22px</strong></div>
+              <input type="range" id="sl-brush-size" min="8" max="42" value="22" oninput="document.getElementById('val-brush-size').textContent=this.value+'px'" class="studio-slider w-full" />
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="setPracticeWetness('kho')" id="wet-kho" class="wet-btn py-1.5 rounded-lg bg-xuan-dark text-ink font-semibold">Khô (Phi Bạch)</button>
+              <button onclick="setPracticeWetness('vua')" id="wet-vua" class="wet-btn py-1.5 rounded-lg bg-bamboo text-xuan font-semibold">Vừa mực</button>
+              <button onclick="setPracticeWetness('uot')" id="wet-uot" class="wet-btn py-1.5 rounded-lg bg-xuan-dark text-ink font-semibold">Ướt (Loang)</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="undoPractice()" class="py-2 rounded-xl border border-bronze bg-xuan hover:bg-xuan-dark font-semibold">↩ Hoàn tác</button>
+              <button onclick="clearPractice()" class="py-2 rounded-xl border border-seal/30 bg-seal/10 text-seal font-semibold">🗑 Xóa</button>
+              <button onclick="exportCanvasPNG('prac-canvas', 'tay_nam_bo_phai_tap_viet')" class="py-2 rounded-xl bg-bamboo text-xuan font-semibold">⬇ Lưu PNG</button>
+            </div>
+          </div>
+
+          <div class="bg-xuan-card border border-ink-brown/20 rounded-2xl p-4 shadow-xs space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif font-bold text-sm text-ink">🎬 Hoạt Họa Thứ Tự Nét Cơ Bản</h3>
+              <button onclick="replayVnStrokeAnim()" class="px-2.5 py-1 rounded-lg bg-bamboo text-xuan text-[11px] font-semibold">▶ Phát</button>
+            </div>
+            <div class="flex flex-wrap gap-1">
+              <button onclick="startVnStrokeAnim('ngang')" class="px-2 py-1 rounded bg-xuan-dark hover:bg-bamboo hover:text-xuan text-[11px]">Nét Ngang</button>
+              <button onclick="startVnStrokeAnim('so')" class="px-2 py-1 rounded bg-xuan-dark hover:bg-bamboo hover:text-xuan text-[11px]">Nét Sổ</button>
+              <button onclick="startVnStrokeAnim('phay')" class="px-2 py-1 rounded bg-xuan-dark hover:bg-bamboo hover:text-xuan text-[11px]">Nét Phẩy</button>
+              <button onclick="startVnStrokeAnim('dauthanh')" class="px-2 py-1 rounded bg-xuan-dark hover:bg-bamboo hover:text-xuan text-[11px]">5 Dấu Thanh</button>
+            </div>
+            <canvas id="vn-anim-canvas" width="380" height="140" class="w-full rounded-xl bg-xuan border border-bronze"></canvas>
+            <p id="vn-anim-desc" class="text-[11px] text-ink-muted"></p>
+          </div>
+        </div>
+
+        <div class="xl:col-span-8 bg-xuan-card border border-ink-brown/20 rounded-2xl p-4 shadow-xs flex flex-col gap-2.5">
+          <span class="text-xs font-semibold text-bamboo">💡 Kéo chuột chậm = Án bút (nét đậm); kéo nhanh = Đề bút (nét thanh mảnh tự nhiên).</span>
+          <div class="flex-1 min-h-[420px] sm:min-h-[540px] rounded-xl bg-xuan border border-bronze overflow-hidden flex items-center justify-center p-2">
+            <canvas id="prac-canvas" width="900" height="600" class="max-w-full max-h-full object-contain rounded-lg cursor-crosshair touch-none"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 3C: PHÂN TÍCH CHƯƠNG PHÁP, 11 BÚT PHÁP & NGUỒN HỌC VIỆT TIN CẬY -->
+      <div id="cal-c" class="cal-sub-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-xuan-card border border-ink-brown/20 rounded-2xl p-5 shadow-xs space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-serif font-bold text-base text-ink">Phân Tích Chương Pháp & Dấu Thanh</h3>
+              <button onclick="runCalAICritique()" class="px-3 py-1.5 rounded-xl bg-bamboo text-xuan text-xs font-semibold">🧠 Chuyên Gia AI</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-center">
+              <div class="p-3 rounded-xl bg-xuan border border-bronze/70">
+                <div class="text-[11px] text-ink-muted">Lưu Bạch (Hư – Thực)</div>
+                <div id="cal-stat-ws" class="font-serif font-bold text-lg text-bamboo">0%</div>
+              </div>
+              <div class="p-3 rounded-xl bg-xuan border border-bronze/70">
+                <div class="text-[11px] text-ink-muted">Nhịp Thanh – Đậm</div>
+                <div id="cal-stat-contrast" class="font-serif font-bold text-base text-ink mt-0.5">Cân bằng</div>
+              </div>
+            </div>
+            <div id="cal-critique-body" class="space-y-2 text-xs text-ink/90 leading-relaxed"></div>
+          </div>
+
+          <!-- Bảng Tra Cứu 11 Bút Pháp Cơ Bản Chữ Việt -->
+          <div class="lg:col-span-7 bg-xuan-card border border-ink-brown/20 rounded-2xl p-5 shadow-xs space-y-3">
+            <h3 class="font-serif font-bold text-base text-ink">Bảng Tra Cứu 11 Bút Pháp Cơ Bản Chữ Việt</h3>
+            <div id="vn-11-strokes-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- 6 Danh Gia Thư Họa Việt Nam -->
+        <div class="space-y-3">
+          <h3 class="font-serif text-xl font-bold text-ink">6 Danh Gia Thư Pháp & Thư Họa Việt Nam</h3>
+          <div id="vn-masters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Bộ Sưu Tập Liên Kết Nguồn Học & Video Tin Cậy Bằng Tiếng Việt -->
+        <div class="bg-xuan-card border border-ink-brown/20 rounded-2xl p-5 shadow-xs space-y-3">
+          <h3 class="font-serif text-lg font-bold text-ink">Kho Liên Kết Nguồn Học, Sách & Video Thư Pháp Tiếng Việt Tin Cậy</h3>
+          <div id="vn-trusted-links" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- TAB 4: KINH ĐIỂN GIỚI TỬ VIÊN, 12 DANH HỌA & KHO VIDEO / TÀI LIỆU      -->
+    <!-- ======================================================================= -->
+    <section id="tab-4" class="main-panel hidden space-y-8">
+      <div class="border-b border-bronze pb-4">
+        <span class="text-xs font-semibold uppercase tracking-widest text-bamboo">Giới Tử Viên Họa Phổ • 12 Danh Họa Kinh Điển • Video & Tài Liệu Tin Cậy</span>
+        <h2 class="font-serif text-2xl font-bold text-ink mt-0.5">Kinh Điển, Danh Họa & Nguồn Học</h2>
+      </div>
+
+      <!-- 1. Bảng Hoạt Họa 8 Bút Pháp Giới Tử Viên -->
+      <div class="bg-xuan-card border border-ink-brown/20 rounded-2xl p-5 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-ink">🎬 Bảng Minh Họa Hoạt Họa 8 Bút Pháp Giới Tử Viên</h3>
+            <p class="text-xs text-ink-muted">Bấm chọn bút pháp để xem mô phỏng đường bút vẽ từng nét kèm thuyết minh.</p>
+          </div>
+          <button onclick="replayGtvDemo()" class="px-3.5 py-1.5 rounded-xl bg-bamboo hover:bg-bamboo-dark text-xuan text-xs font-semibold self-start">▶ Phát Hoạt Họa Từng Bước</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="gtv-demo-buttons"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 rounded-xl bg-xuan border border-bronze p-2 flex items-center justify-center">
+            <canvas id="gtv-demo-canvas" width="640" height="360" class="w-full max-w-[640px] aspect-[16/9] rounded-lg"></canvas>
+          </div>
+          <div id="gtv-demo-guide" class="lg:col-span-5 p-4 rounded-xl bg-xuan border border-bronze/70 space-y-2.5 text-xs leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- 2. Thư Viện 12 Danh Họa Kinh Điển (Có Bộ Lọc & 3 Link Tin Cậy Mỗi Danh Họa) -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="font-serif text-xl font-bold text-ink">Thư Viện 12 Danh Họa Thủy Mặc Kinh Điển</h3>
+          <div class="flex flex-wrap gap-1.5 text-xs" id="master-filter-bar">
+            <button onclick="filterMasters('all')" data-mcat="all" class="mcat-btn px-3 py-1 rounded-lg bg-bamboo text-xuan font-semibold">Tất cả (12)</button>
+            <button onclick="filterMasters('sonthuy')" data-mcat="sonthuy" class="mcat-btn px-3 py-1 rounded-lg bg-xuan-dark text-ink font-medium">Sơn Thủy</button>
+            <button onclick="filterMasters('hoadieu')" data-mcat="hoadieu" class="mcat-btn px-3 py-1 rounded-lg bg-xuan-dark text-ink font-medium">Hoa Điểu & Côn Trùng</button>
+            <button onclick="filterMasters('camthu')" data-mcat="camthu" class="mcat-btn px-3 py-1 rounded-lg bg-xuan-dark text-ink font-medium">Cầm Thú & Thủy Tộc</button>
+            <button onclick="filterMasters('vietnam')" data-mcat="vietnam" class="mcat-btn px-3 py-1 rounded-lg bg-xuan-dark text-ink font-medium">Thủy Mặc Việt Nam</button>
+          </div>
+        </div>
+        <div id="masters-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- 3. Tủ Sách Kinh Điển & Kho Video Học Bút Pháp Tin Cậy -->
+      <div class="space-y-4 pt-4 border-t border-bronze">
+        <h3 class="font-serif text-xl font-bold text-ink">Tủ Sách Kinh Điển & Kho Video Học Bút Pháp Tin Cậy</h3>
+        <div id="classic-books-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-bronze bg-xuan-card/85 py-4 text-center text-xs text-ink-muted no-print">
+    <strong>Tây Nam Bộ Phái</strong> — Xưởng Tranh Thủy Mặc Giới Tử Viên & Thư Pháp Việt Phong Họa Gia (Chạy độc lập 1 tệp HTML trên Windows)
+  </footer>
+
+  <!-- ==================== JAVASCRIPT CORE ==================== -->
+  <script>
+    // =========================================================================
+    // 1. TRẠNG THÁI, CÀI ĐẶT API & TIỆN ÍCH CHUNG
+    // =========================================================================
+    const defaultApiKey = ""; // Canvas tự động cung cấp trong Preview; Offline dùng localStorage
+
+    const state = {
+      currentSampleId: 'ho_ha_son',
+      activeInputSource: 'samples',
+      promptLang: 'en',
+      poemFilter: 'all',
+      sampleFilter: 'all',
+      masterFilter: 'all',
+      inkStats: { fiveTones: [10, 15, 20, 20, 35], lr: [50, 50], tb: [50, 50], com: [0.5, 0.5], layoutName: 'Độc Bá / Tà Giáng' },
+      renderTimer: null,
+      // Bảng vẽ phác thảo Tab 1C
+      skTool: 'ink',
+      skDrawing: false,
+      skStrokes: [],
+      skCurStroke: null,
+      skGuide: null,
+      // Thư pháp Việt Tab 3
+      vnStyleId: 'laotroc',
+      customFontName: null,
+      pracWetness: 'vua',
+      pracDrawing: false,
+      pracStrokes: [],
+      pracCurStroke: null,
+      pracLastPt: null,
+      vnAnimFrame: null,
+      vnAnimType: 'ngang',
+      // Hoạt họa 8 bút pháp Tab 4
+      gtvDemoId: 'phuphach',
+      gtvAnimFrame: null
+    };
+
+    function getApiKey() {
+      const saved = localStorage.getItem('taynam_gemini_key');
+      return saved ? saved.trim() : defaultApiKey;
+    }
+
+    function toggleSettingsModal(show) {
+      const m = document.getElementById('settings-modal');
+      if (show) { document.getElementById('user-api-key').value = localStorage.getItem('taynam_gemini_key') || ''; m.classList.remove('hidden'); m.classList.add('flex'); }
+      else { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+    function saveApiKey() {
+      const k = document.getElementById('user-api-key').value.trim();
+      localStorage.setItem('taynam_gemini_key', k);
+      toggleSettingsModal(false);
+      showToast(k ? 'Đã lưu Gemini API Key cục bộ!' : 'Đang sử dụng chế độ mặc định / Offline.', 'success');
+    }
+    function clearApiKey() {
+      localStorage.removeItem('taynam_gemini_key');
+      document.getElementById('user-api-key').value = '';
+      showToast('Đã xóa API Key.', 'info');
+    }
+
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toast-container');
+      const div = document.createElement('div');
+      const cls = { info: 'bg-ink-brown text-xuan', success: 'bg-bamboo text-xuan', error: 'bg-seal text-xuan' }[type] || 'bg-ink-brown text-xuan';
+      div.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs font-medium flex items-center justify-between gap-3 transition-all ${cls}`;
+      div.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100">✕</button>`;
+      c.appendChild(div);
+      setTimeout(() => { div.style.opacity = '0'; setTimeout(() => div.remove(), 300); }, 4200);
+    }
+
+    function updateSliderLabel(id, val) { document.getElementById(id).textContent = val + '%'; }
+
+    function exportCanvasPNG(canvasId, filePrefix) {
+      const c = document.getElementById(canvasId);
+      const a = document.createElement('a');
+      a.download = `${filePrefix}.png`;
+      a.href = c.toDataURL('image/png');
+      a.click();
+      showToast(`Đã tải xuống ${filePrefix}.png!`, 'success');
+    }
+
+    function copyTextFromId(elId) {
+      const el = document.getElementById(elId);
+      el.select();
+      el.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép Prompt vào bộ nhớ tạm!', 'success');
+      } catch {
+        showToast('Hãy nhấn Ctrl+C để sao chép.', 'info');
+      }
+    }
+
+    async function callGeminiVision(promptText, base64Png) {
+      const key = getApiKey();
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${key}`;
+      const body = JSON.stringify({
+        contents: [{
+          role: 'user',
+          parts: [
+            { text: promptText },
+            { inlineData: { mimeType: 'image/png', data: base64Png } }
+          ]
+        }]
+      });
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+      if (res.ok) {
+        const data = await res.json();
+        const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (txt) return txt;
+      }
+      throw new Error('offline');
+    }
+
+    // Gọi Gemini Image-to-Image (gemini-3.1-flash-image) để tạo Tranh Thủy Mặc từ Bản vẽ phác thảo hoặc Ảnh
+    async function generateInkWithAI(fromSketchBtn = false) {
+      if (fromSketchBtn || state.activeInputSource === 'sketch') {
+        redrawSketchCanvas(true);
+        const src = document.getElementById('ink-source-canvas');
+        src.width = 800; src.height = 600;
+        src.getContext('2d').drawImage(sketchCanvas, 0, 0);
+        redrawSketchCanvas(false);
+        state.currentSampleId = 'sketch';
+      }
+
+      const srcCanvas = document.getElementById('ink-source-canvas');
+      const base64Src = srcCanvas.toDataURL('image/png').split(',')[1];
+      const userPrompt = document.getElementById('out-prompt-main').value.trim();
+      const negPrompt = document.getElementById('out-prompt-neg').value.trim();
+      const strictLock = document.getElementById('pr-strict-lock').checked;
+
+      const sourceDesc = state.activeInputSource === 'sketch' ? 'bản vẽ phát thảo nét' : state.activeInputSource === 'upload' ? 'ảnh tải lên từ Windows' : 'ảnh mẫu Giới Tử Viên';
+      const loadingEl = document.getElementById('ai-ink-loading');
+      const btn = document.getElementById('btn-generate-ai');
+      document.getElementById('ai-loading-title').textContent = `Gemini AI đang chuyển hóa từ ${sourceDesc}...`;
+      loadingEl.classList.remove('hidden');
+      btn.disabled = true;
+
+      const fullPrompt = `${strictLock ? 'STRICTLY preserve the exact composition, silhouette, subject placement, and stroke geometry of this input image/sketch. ' : ''}Transform this input into an authentic Traditional Chinese Ink Wash Painting (Shanshui / Sumi-e). ${userPrompt}. Render natural wet ink bleed on aged raw Xuan rice paper, five shades of sumi ink, and poetic negative space (Liu Bai). Strictly NO text, NO calligraphy signatures, NO watermarks. Avoid: ${negPrompt}.`;
+
+      try {
+        const key = getApiKey();
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${key}`;
+        const payload = {
+          contents: [{
+            role: 'user',
+            parts: [
+              { text: fullPrompt },
+              { inlineData: { mimeType: 'image/png', data: base64Src } }
+            ]
+          }],
+          generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
+        };
+
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('API Error ' + res.status);
+
+        const result = await res.json();
+        const imgPart = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+        if (!imgPart?.inlineData?.data) throw new Error('No image returned');
+
+        const img = new Image();
+        img.onload = () => {
+          const resCanvas = document.getElementById('ink-result-canvas');
+          resCanvas.width = srcCanvas.width;
+          resCanvas.height = srcCanvas.height;
+          const rCtx = resCanvas.getContext('2d');
+          rCtx.drawImage(img, 0, 0, resCanvas.width, resCanvas.height);
+          if (document.getElementById('ink-seal-toggle').checked) {
+            drawTayNamSeal(rCtx, resCanvas.width - 58, resCanvas.height - 58, 38);
+          }
+          document.getElementById('ink-engine-badge').textContent = '✨ Tranh Thủy Mặc Gemini AI';
+          document.getElementById('ink-render-time').textContent = `Từ ${sourceDesc}`;
+          syncInkSplitWidth();
+          computeInkMetricsOnly();
+          updateRelatedPaintings();
+          showToast('Gemini AI đã tạo xong Tranh Thủy Mặc!', 'success');
+        };
+        img.src = `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
+      } catch (err) {
+        showToast('Không thể kết nối Gemini AI lúc này — Đã tự động chuyển sang Động cơ Cục Bộ (Offline).', 'info');
+        runLocalInkPipeline();
+      } finally {
+        loadingEl.classList.add('hidden');
+        btn.disabled = false;
+      }
+    }
+
+    function switchMainTab(tabId) {
+      document.querySelectorAll('.main-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+      document.querySelectorAll('.main-tab-btn').forEach(b => {
+        b.classList.remove('bg-bamboo', 'text-xuan', 'shadow-xs');
+        b.classList.add('text-ink', 'hover:bg-xuan-dark');
+      });
+      const active = document.getElementById('btn-' + tabId);
+      active.classList.add('bg-bamboo', 'text-xuan', 'shadow-xs');
+      active.classList.remove('text-ink', 'hover:bg-xuan-dark');
+
+      if (tabId === 'tab-2') computeInkMetricsAndDraw();
+      if (tabId === 'tab-3') renderCalligraphyCanvas();
+      if (tabId === 'tab-4') startGtvDemo(state.gtvDemoId);
+    }
+
+    function switchInputSource(src) {
+      state.activeInputSource = src;
+      const lblMap = { samples: 'Nguồn: Mẫu Giới Tử Viên', upload: 'Nguồn: Ảnh tải lên', sketch: 'Nguồn: Bản vẽ phát thảo nét' };
+      const lbl = document.getElementById('active-source-label');
+      if (lbl) lbl.textContent = lblMap[src] || lblMap.samples;
+      ['samples', 'upload', 'sketch'].forEach(k => {
+        document.getElementById('src-panel-' + k).classList.toggle('hidden', k !== src);
+        const btn = document.getElementById('src-btn-' + k);
+        btn.classList.toggle('bg-xuan-card', k === src);
+        btn.classList.toggle('text-ink', k === src);
+        btn.classList.toggle('shadow-xs', k === src);
+        btn.classList.toggle('text-ink-muted', k !== src);
+      });
+      if (src === 'sketch') redrawSketchCanvas();
+    }
+
+    function switchCalSubTab(subId) {
+      document.querySelectorAll('.cal-sub-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(subId).classList.remove('hidden');
+      document.querySelectorAll('.cal-sub-btn').forEach(b => {
+        b.classList.remove('bg-xuan-card', 'text-ink', 'shadow-xs');
+        b.classList.add('text-ink-muted');
+      });
+      const active = document.getElementById('sub-' + subId);
+      active.classList.add('bg-xuan-card', 'text-ink', 'shadow-xs');
+      active.classList.remove('text-ink-muted');
+      if (subId === 'cal-b') { renderPracticeCanvas(); startVnStrokeAnim(state.vnAnimType); }
+      if (subId === 'cal-c') computeCalMetrics();
+    }
+
+    // =========================================================================
+    // 2. KHO 20 MẪU HỌC TẬP GIỚI TỬ VIÊN (4 TẬP)
+    // =========================================================================
+    const SAMPLES = [
+      // Tập 1: Sơn Thủy (4)
+      { id: 'kheson', title: 'Khê Sơn Cao Viễn', tap: 'tap1', tapLabel: 'Tập 1', subject: 'son_thuy', layout: 'Cao Viễn (trục đứng uy nghi)', brush: 'Phủ Phách Thuân', style: 'bactong', url: 'https://theme.npm.edu.tw/opendata/', source: 'Cố Cung Đài Bắc' },
+      { id: 'giangnam', title: 'Giang Nam Bình Viễn', tap: 'tap1', tapLabel: 'Tập 1', subject: 'son_thuy', layout: 'Bình Viễn (trải ngang, lưu bạch rộng)', brush: 'Phi Ma Thuân & Bát Mặc', style: 'bactong', url: 'https://www.comuseum.com/painting/landscape-painting/', source: 'China Online Museum' },
+      { id: 'thamcoc', title: 'Tùng Lâm Thâm Viễn', tap: 'tap1', tapLabel: 'Tập 1', subject: 'son_thuy', layout: 'Thâm Viễn (hẻm núi chữ Chi 之)', brush: 'Chiết Đới Thuân', style: 'mocban', url: 'https://www.metmuseum.org/art/collection/search/63207', source: 'The Met' },
+      { id: 'nhatgiac', title: 'Tuyết Sơn Nhất Giác', tap: 'tap1', tapLabel: 'Tập 1', subject: 'son_thuy', layout: 'Nhất Giác / Biên Giác (65% lưu bạch)', brush: 'Đại Phủ Phách (Mã Viễn)', style: 'batmac', url: 'https://www.metmuseum.org/essays/landscape-painting-in-chinese-art', source: 'The Met' },
+      // Tập 2: Tứ Quân Tử (4)
+      { id: 'thanhtruc', title: 'Trúc Ngang Gió', tap: 'tap2', tapLabel: 'Tập 2', subject: 'tu_quan_tu', layout: 'Nghịch Thế / Tà Chéo', brush: 'Phân Tự & Giới Tự (Lá Trúc)', style: 'tayi', url: 'https://www.metmuseum.org/art/collection/search/63201', source: 'The Met' },
+      { id: 'laomai', title: 'Mai Cổ Thụ Chữ Chi', tap: 'tap2', tapLabel: 'Tập 2', subject: 'tu_quan_tu', layout: 'Hoành Chi / Chữ Chi', brush: 'Khô Bút Phi Bạch & Điểm Hoa', style: 'tayi', url: 'https://commons.wikimedia.org/wiki/Category:Mustard_Seed_Garden_Manual_of_Painting', source: 'Wikimedia' },
+      { id: 'ulan', title: 'Lan Rủ Vách Đá', tap: 'tap2', tapLabel: 'Tập 2', subject: 'tu_quan_tu', layout: 'Thùy Chú (rủ từ vách đá cao)', brush: 'Đinh Đầu Thử Vĩ', style: 'tayi', url: 'https://www.comuseum.com/painting/subjects/four-gentlemen/', source: 'China Online Museum' },
+      { id: 'thucuc', title: 'Cúc Vàng Thu Đậm', tap: 'tap2', tapLabel: 'Tập 2', subject: 'tu_quan_tu', layout: 'Tam Tài / Tụ Tán', brush: 'Câu Lặc & Tả Ý', style: 'congbut', url: 'https://www.metmuseum.org/art/collection/search?q=chrysanthemum+ink+painting', source: 'The Met' },
+      // Tập 3: Hoa Điểu & Côn Trùng (5)
+      { id: 'bongua', title: 'Bọ Ngựa & Ve Sầu', tap: 'tap3', tapLabel: 'Tập 3', subject: 'con_trung', layout: 'Đối Đãi / Tương Hô', brush: 'Công Bút Thảo Trùng', style: 'congbut', url: 'https://www.comuseum.com/painting/masters/qi-baishi/', source: 'China Online Museum' },
+      { id: 'chuonchuon', title: 'Chuồn Chuồn & Đầm Sen', tap: 'tap3', tapLabel: 'Tập 3', subject: 'hoa_sen', layout: 'Thượng Hư Hạ Thực', brush: 'Bát Mặc lá sen & Tiêm Bút', style: 'tayi', url: 'https://www.metmuseum.org/art/collection/search?q=lotus+dragonfly+chinese+painting', source: 'The Met' },
+      { id: 'buom_maudon', title: 'Đôi Bướm & Mẫu Đơn', tap: 'tap3', tapLabel: 'Tập 3', subject: 'con_trung', layout: 'Hô Ứng Đường Chéo', brush: 'Mạt Cốt & Phấn Mặc', style: 'congbut', url: 'https://www.metmuseum.org/art/collection/search?q=butterfly+chinese+painting', source: 'The Met' },
+      { id: 'demen', title: 'Dế Mèn & Bụi Cỏ', tap: 'tap3', tapLabel: 'Tập 3', subject: 'con_trung', layout: 'Hạ Trọng Thượng Khinh', brush: 'Công Bút Thảo Trùng', style: 'congbut', url: 'https://asia.si.edu/explore-art-culture/collections/', source: 'Smithsonian' },
+      { id: 'songhac', title: 'Song Hạc Tùng Đỉnh', tap: 'tap3', tapLabel: 'Tập 3', subject: 'hac_chim', layout: 'Đường Cong Chữ S', brush: 'Lưu Bạch thân hạc & Điểm Chu Sa', style: 'bactong', url: 'https://www.metmuseum.org/art/collection/search?q=cranes+chinese+ink+painting', source: 'The Met' },
+      // Tập 4: Cầm Thú & Nhân Vật (7)
+      { id: 'ho_ha_son', title: 'Mãnh Hổ Hạ Sơn', tap: 'tap4', tapLabel: 'Tập 4', subject: 'ho', layout: 'Độc Bá / Tà Giáng', brush: 'Ti Khâu vằn hổ & Bút Lực Tả Ý', style: 'tayi', url: 'https://www.metmuseum.org/art/collection/search?q=tiger+chinese+ink+painting', source: 'The Met' },
+      { id: 'trau_nuoc', title: 'Trâu Đầm Làng Quê', tap: 'tap4', tapLabel: 'Tập 4', subject: 'trau', layout: 'Bình Hành / Hoành Phúc', brush: 'Đại Bút Bát Mặc (Lý Khả Nhiễm)', style: 'batmac', url: 'https://commons.wikimedia.org/wiki/Category:Water_buffalo_in_Chinese_art', source: 'Wikimedia' },
+      { id: 'tam_duong', title: 'Đàn Dê Trên Đồi', tap: 'tap4', tapLabel: 'Tập 4', subject: 'de', layout: 'Tam Giác Vững Chắc', brush: 'Nhuận Mặc tả lông & Khô Bút sừng', style: 'bactong', url: 'https://www.metmuseum.org/art/collection/search?q=goat+sheep+chinese+painting', source: 'The Met' },
+      { id: 'dai_bang', title: 'Chim Đại Bàng Tung Cánh', tap: 'tap4', tapLabel: 'Tập 4', subject: 'dai_bang', layout: 'Đỉnh Lập / Chiếm Thế Cao', brush: 'Trắc Phong cánh & Thiết Tuyến vuốt', style: 'tayi', url: 'https://www.metmuseum.org/art/collection/search?q=eagle+hawk+chinese+ink+painting', source: 'The Met' },
+      { id: 'ca_chep', title: 'Cửu Ngư Cá Chép', tap: 'tap4', tapLabel: 'Tập 4', subject: 'ca_chep', layout: 'Xoáy Động Chữ S', brush: 'Mạt Cốt & Chu Sa Điểm Xuyết', style: 'tayi', url: 'https://commons.wikimedia.org/wiki/Category:Fish_in_Chinese_art', source: 'Wikimedia' },
+      { id: 'tom_thuy_mac', title: 'Đàn Tôm Thủy Mặc', tap: 'tap4', tapLabel: 'Tập 4', subject: 'tom', layout: 'Tản Điểm Lưu Bạch', brush: 'Ngũ Sắc Mặc (Tề Bạch Thạch)', style: 'tayi', url: 'https://www.comuseum.com/painting/masters/qi-baishi/', source: 'China Online Museum' },
+      { id: 'ngu_ong', title: 'Ngư Ông Độc Điếu', tap: 'tap4', tapLabel: 'Tập 4', subject: 'nhan_vat', layout: 'Cô Điểm Hư Không', brush: 'Giản Bút (Lương Khải / Mã Viễn)', style: 'batmac', url: 'https://theme.npm.edu.tw/opendata/', source: 'Cố Cung Đài Bắc' }
+    ];
+
+    function drawSampleScene(ctx, w, h, id) {
+      ctx.save();
+      ctx.clearRect(0, 0, w, h);
+      const bg = (c1 = '#F4EFE3', c2 = '#E6DEC9') => {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, c1); g.addColorStop(1, c2);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      };
+      if (id === 'kheson') {
+        bg('#DCE3DF', '#F4EFE4');
+        ctx.fillStyle = '#36413C'; ctx.beginPath(); ctx.moveTo(w*0.20, h*0.92); ctx.lineTo(w*0.36, h*0.16); ctx.lineTo(w*0.52, h*0.08); ctx.lineTo(w*0.66, h*0.18); ctx.lineTo(w*0.82, h*0.92); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#F6F2E8'; ctx.fillRect(w*0.56, h*0.24, w*0.025, h*0.55);
+        ctx.fillStyle = '#232825'; ctx.beginPath(); ctx.moveTo(0, h*0.76); ctx.quadraticCurveTo(w*0.32, h*0.68, w*0.46, h); ctx.lineTo(0, h); ctx.fill();
+      } else if (id === 'giangnam') {
+        bg('#ECEEE9', '#D6DDD8');
+        ctx.fillStyle = 'rgba(92,108,100,0.45)'; ctx.beginPath(); ctx.moveTo(0, h*0.52); ctx.quadraticCurveTo(w*0.25, h*0.38, w*0.52, h*0.48); ctx.quadraticCurveTo(w*0.78, h*0.36, w, h*0.46); ctx.lineTo(w, h*0.58); ctx.lineTo(0, h*0.58); ctx.fill();
+        ctx.fillStyle = '#2E3A34'; ctx.beginPath(); ctx.moveTo(0, h*0.78); ctx.quadraticCurveTo(w*0.40, h*0.70, w*0.65, h*0.86); ctx.lineTo(0, h*0.86); ctx.fill();
+        ctx.fillStyle = '#1C1917'; ctx.beginPath(); ctx.moveTo(w*0.68, h*0.74); ctx.quadraticCurveTo(w*0.76, h*0.78, w*0.84, h*0.74); ctx.lineTo(w*0.81, h*0.77); ctx.lineTo(w*0.71, h*0.77); ctx.fill();
+      } else if (id === 'thamcoc') {
+        bg('#E5E8E2', '#F4EFE4');
+        ctx.fillStyle = '#333C37'; ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(0, h*0.20); ctx.lineTo(w*0.45, h*0.45); ctx.lineTo(w*0.28, h); ctx.fill();
+        ctx.fillStyle = '#4B5650'; ctx.beginPath(); ctx.moveTo(w, h); ctx.lineTo(w, h*0.14); ctx.lineTo(w*0.55, h*0.42); ctx.lineTo(w*0.76, h); ctx.fill();
+        ctx.strokeStyle = '#F6F1E7'; ctx.lineWidth = 22; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(w*0.50, h*0.26); ctx.bezierCurveTo(w*0.34, h*0.50, w*0.66, h*0.70, w*0.44, h); ctx.stroke();
+      } else if (id === 'nhatgiac') {
+        bg('#F5F2EA', '#EBE5D8');
+        ctx.fillStyle = '#2A2D2B'; ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(0, h*0.42); ctx.lineTo(w*0.32, h*0.58); ctx.lineTo(w*0.54, h); ctx.fill();
+        ctx.strokeStyle = '#1E1D1B'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(w*0.14, h*0.52); ctx.quadraticCurveTo(w*0.36, h*0.42, w*0.56, h*0.32); ctx.stroke();
+        ctx.fillStyle = '#2D4538'; ctx.beginPath(); ctx.ellipse(w*0.52, h*0.30, 52, 16, -0.2, 0, Math.PI*2); ctx.fill();
+      } else if (id === 'thanhtruc') {
+        bg();
+        ctx.fillStyle = '#565955'; ctx.beginPath(); ctx.ellipse(w*0.22, h*0.86, 110, 58, 0.2, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#20362B'; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(w*0.24, h*0.92); ctx.lineTo(w*0.74, h*0.10); ctx.stroke();
+        ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(w*0.36, h*0.95); ctx.lineTo(w*0.86, h*0.26); ctx.stroke();
+        ctx.fillStyle = '#1B2922';
+        [[0.52,0.44,0.4],[0.52,0.44,1.0],[0.52,0.44,2.4],[0.68,0.24,0.5],[0.68,0.24,1.2],[0.68,0.24,2.3]].forEach(([x,y,a])=>{
+          ctx.save(); ctx.translate(w*x, h*y); ctx.rotate(a); ctx.beginPath(); ctx.ellipse(42,0,42,6,0,0,Math.PI*2); ctx.fill(); ctx.restore();
+        });
+      } else if (id === 'laomai') {
+        bg();
+        ctx.strokeStyle = '#302720'; ctx.lineWidth = 15; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(w*0.04, h*0.74); ctx.lineTo(w*0.40, h*0.50); ctx.lineTo(w*0.64, h*0.60); ctx.lineTo(w*0.90, h*0.28); ctx.stroke();
+        ctx.fillStyle = '#C43126';
+        [[0.36,0.48],[0.52,0.54],[0.68,0.48],[0.80,0.34],[0.88,0.26],[0.26,0.56]].forEach(([x,y])=>{
+          for(let k=0;k<5;k++){ const a=k*Math.PI*2/5; ctx.beginPath(); ctx.arc(w*x+Math.cos(a)*9, h*y+Math.sin(a)*9, 7, 0, Math.PI*2); ctx.fill(); }
+        });
+      } else if (id === 'ulan') {
+        bg();
+        ctx.fillStyle = '#4B4E4A'; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(w*0.36,0); ctx.lineTo(w*0.22, h*0.48); ctx.lineTo(0, h*0.40); ctx.fill();
+        ctx.strokeStyle = '#1E2420'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(w*0.22, h*0.32); ctx.quadraticCurveTo(w*0.54, h*0.42, w*0.72, h*0.82); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w*0.20, h*0.34); ctx.quadraticCurveTo(w*0.38, h*0.62, w*0.48, h*0.88); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(w*0.24, h*0.30); ctx.quadraticCurveTo(w*0.64, h*0.30, w*0.84, h*0.58); ctx.stroke();
+      } else if (id === 'thucuc') {
+        bg();
+        ctx.strokeStyle = '#2B382D'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(w*0.24, h); ctx.quadraticCurveTo(w*0.42, h*0.64, w*0.56, h*0.32); ctx.stroke();
+        [[0.56,0.32,'#C88A2E',1.0],[0.38,0.44,'#B8382C',0.82],[0.68,0.54,'#C88A2E',0.72]].forEach(([x,y,col,sc])=>{
+          ctx.fillStyle = col;
+          for(let k=0;k<12;k++){ ctx.save(); ctx.translate(w*x,h*y); ctx.rotate(k*Math.PI*2/12); ctx.beginPath(); ctx.ellipse(22*sc,0,20*sc,5*sc,0,0,Math.PI*2); ctx.fill(); ctx.restore(); }
+        });
+      } else if (id === 'bongua') {
+        bg('#F4F0E5', '#E7E0CE');
+        ctx.strokeStyle = '#3B4D3E'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(w*0.08, h*0.72); ctx.quadraticCurveTo(w*0.48, h*0.64, w*0.92, h*0.42); ctx.stroke();
+        ctx.strokeStyle = '#3E5E36'; ctx.fillStyle = '#4B7042'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.ellipse(w*0.34, h*0.58, 42, 13, -0.35, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(w*0.40, h*0.54); ctx.lineTo(w*0.52, h*0.44); ctx.lineTo(w*0.58, h*0.52); ctx.stroke();
+        ctx.beginPath(); ctx.arc(w*0.45, h*0.48, 8, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#2B2622'; ctx.beginPath(); ctx.ellipse(w*0.72, h*0.46, 26, 12, -0.4, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = 'rgba(90,95,92,0.45)'; ctx.beginPath(); ctx.ellipse(w*0.70, h*0.44, 34, 10, -0.5, 0, Math.PI*2); ctx.fill();
+      } else if (id === 'chuonchuon') {
+        bg('#EDF2EE', '#D8E3DD');
+        ctx.fillStyle = '#2E4F3E'; ctx.beginPath(); ctx.ellipse(w*0.46, h*0.76, 185, 78, -0.1, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#C83B32';
+        for(let a=-0.5;a<=0.5;a+=0.25){ ctx.save(); ctx.translate(w*0.68,h*0.64); ctx.rotate(a); ctx.beginPath(); ctx.ellipse(0,-24,11,28,0,0,Math.PI*2); ctx.fill(); ctx.restore(); }
+        ctx.save(); ctx.translate(w*0.36, h*0.28); ctx.rotate(0.2);
+        ctx.strokeStyle = '#A83226'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-45,0); ctx.lineTo(35,0); ctx.stroke();
+        ctx.fillStyle = 'rgba(40,45,42,0.28)'; ctx.beginPath(); ctx.ellipse(5,-22,36,8,-0.3,0,Math.PI*2); ctx.ellipse(5,22,36,8,0.3,0,Math.PI*2); ctx.fill();
+        ctx.restore();
+      } else if (id === 'buom_maudon') {
+        bg();
+        ctx.fillStyle = '#C9443A';
+        for(let k=0;k<9;k++){ const a=k*Math.PI*2/9; ctx.beginPath(); ctx.arc(w*0.30+Math.cos(a)*26, h*0.66+Math.sin(a)*22, 24, 0, Math.PI*2); ctx.fill(); }
+        ctx.fillStyle = '#2E4738'; ctx.beginPath(); ctx.ellipse(w*0.18, h*0.80, 58, 26, 0.3, 0, Math.PI*2); ctx.fill();
+        const drawBf = (x,y,sc) => {
+          ctx.save(); ctx.translate(x,y); ctx.scale(sc,sc);
+          ctx.fillStyle = '#262422'; ctx.beginPath(); ctx.ellipse(-18,-12,24,16,-0.4,0,Math.PI*2); ctx.ellipse(18,-12,24,16,0.4,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#C87A2E'; ctx.beginPath(); ctx.ellipse(-14,12,16,12,0.3,0,Math.PI*2); ctx.ellipse(14,12,16,12,-0.3,0,Math.PI*2); ctx.fill();
+          ctx.restore();
+        };
+        drawBf(w*0.64, h*0.36, 1.0); drawBf(w*0.78, h*0.24, 0.72);
+      } else if (id === 'demen') {
+        bg();
+        ctx.fillStyle = '#55524C'; ctx.beginPath(); ctx.ellipse(w*0.50, h*0.86, 260, 75, 0, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#2B3B2D'; ctx.lineWidth = 4;
+        for(let i=0;i<7;i++){ ctx.beginPath(); ctx.moveTo(w*(0.15+i*0.1), h*0.85); ctx.quadraticCurveTo(w*(0.2+i*0.1), h*0.48, w*(0.12+i*0.12), h*0.36); ctx.stroke(); }
+        ctx.fillStyle = '#26201B'; ctx.beginPath(); ctx.ellipse(w*0.50, h*0.70, 44, 16, -0.1, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#1C1917'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(w*0.46, h*0.70); ctx.lineTo(w*0.38, h*0.58); ctx.lineTo(w*0.34, h*0.78); ctx.stroke();
+        ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(w*0.55, h*0.68); ctx.quadraticCurveTo(w*0.70, h*0.52, w*0.80, h*0.58); ctx.stroke();
+      } else if (id === 'songhac') {
+        bg('#EFE8DA', '#DCE3DD');
+        const drawCrane = (x,y,sc) => {
+          ctx.save(); ctx.translate(x,y); ctx.scale(sc,sc);
+          ctx.fillStyle = '#FAF8F2'; ctx.beginPath(); ctx.ellipse(0,0,52,30,-0.2,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#1E1E1E'; ctx.beginPath(); ctx.ellipse(-34,10,22,14,0.4,0,Math.PI*2); ctx.fill();
+          ctx.strokeStyle = '#FAF8F2'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(30,-12); ctx.quadraticCurveTo(50,-45,35,-75); ctx.stroke();
+          ctx.fillStyle = '#B82C24'; ctx.beginPath(); ctx.arc(35,-78,6,0,Math.PI*2); ctx.fill();
+          ctx.strokeStyle = '#1C1917'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0,26); ctx.lineTo(-4,95); ctx.moveTo(14,24); ctx.lineTo(18,95); ctx.stroke();
+          ctx.restore();
+        };
+        drawCrane(w*0.38, h*0.60, 1.0); drawCrane(w*0.64, h*0.52, 0.85);
+      } else if (id === 'ho_ha_son') {
+        bg('#EFE8D8', '#DDD3BE');
+        ctx.fillStyle = '#5A554C'; ctx.beginPath(); ctx.moveTo(w*0.35, h*0.15); ctx.lineTo(w, h*0.05); ctx.lineTo(w, h*0.65); ctx.lineTo(w*0.18, h*0.88); ctx.closePath(); ctx.fill();
+        ctx.save(); ctx.translate(w*0.48, h*0.54); ctx.rotate(0.28);
+        ctx.fillStyle = '#C98434'; ctx.beginPath(); ctx.ellipse(0,0,115,48,0,0,Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(-115, 8, 38, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#1C1917'; ctx.lineWidth = 7;
+        for(let x=-70;x<=70;x+=28){ ctx.beginPath(); ctx.moveTo(x,-42); ctx.quadraticCurveTo(x+8,0,x-4,38); ctx.stroke(); }
+        ctx.strokeStyle = '#C98434'; ctx.lineWidth = 14; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(105,-8); ctx.quadraticCurveTo(175,-65,155,-115); ctx.stroke();
+        ctx.restore();
+      } else if (id === 'trau_nuoc') {
+        bg('#EAECE6', '#D5DDD7');
+        ctx.fillStyle = 'rgba(120,138,132,0.35)'; ctx.fillRect(0, h*0.66, w, h*0.34);
+        ctx.fillStyle = '#252625'; ctx.beginPath(); ctx.ellipse(w*0.46, h*0.62, 128, 62, -0.05, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(w*0.26, h*0.58, 42, 30, 0.2, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#1C1917'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(w*0.26, h*0.53); ctx.quadraticCurveTo(w*0.18, h*0.38, w*0.30, h*0.38); ctx.stroke();
+        ctx.fillStyle = '#4A433B'; ctx.beginPath(); ctx.arc(w*0.48, h*0.44, 16, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#8C6B32'; ctx.beginPath(); ctx.moveTo(w*0.48, h*0.35); ctx.lineTo(w*0.54, h*0.42); ctx.lineTo(w*0.42, h*0.42); ctx.closePath(); ctx.fill();
+      } else if (id === 'tam_duong') {
+        bg();
+        ctx.fillStyle = '#605D56'; ctx.beginPath(); ctx.moveTo(w*0.12, h*0.92); ctx.lineTo(w*0.48, h*0.36); ctx.lineTo(w*0.88, h*0.92); ctx.closePath(); ctx.fill();
+        const drawGoat = (x,y,sc) => {
+          ctx.save(); ctx.translate(x,y); ctx.scale(sc,sc);
+          ctx.fillStyle = '#EFECE4'; ctx.strokeStyle = '#2B2927'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.ellipse(0,0,42,24,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(38,-14,14,0,Math.PI*2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(36,-24); ctx.quadraticCurveTo(22,-42,14,-34); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(-24,20); ctx.lineTo(-24,52); ctx.moveTo(22,20); ctx.lineTo(22,52); ctx.stroke();
+          ctx.restore();
+        };
+        drawGoat(w*0.48, h*0.32, 0.95); drawGoat(w*0.28, h*0.64, 0.85); drawGoat(w*0.68, h*0.68, 0.88);
+      } else if (id === 'dai_bang') {
+        bg('#ECE7DB', '#D9D2C2');
+        ctx.strokeStyle = '#332A22'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(0, h*0.64); ctx.quadraticCurveTo(w*0.36, h*0.58, w*0.72, h*0.66); ctx.stroke();
+        ctx.fillStyle = '#22211F'; ctx.beginPath(); ctx.ellipse(w*0.48, h*0.44, 62, 92, 0.25, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#EFECE2'; ctx.beginPath(); ctx.arc(w*0.42, h*0.24, 24, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#B8832A'; ctx.beginPath(); ctx.moveTo(w*0.38, h*0.24); ctx.lineTo(w*0.28, h*0.28); ctx.lineTo(w*0.39, h*0.31); ctx.fill();
+      } else if (id === 'ca_chep') {
+        bg('#E0EAE7', '#C3D6D1');
+        const drawKoi = (cx,cy,ang,col,sc) => {
+          ctx.save(); ctx.translate(cx,cy); ctx.rotate(ang); ctx.scale(sc,sc);
+          ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(72,0); ctx.quadraticCurveTo(18,-32,-62,-8); ctx.lineTo(-105,-30); ctx.quadraticCurveTo(-86,0,-105,30); ctx.lineTo(-62,8); ctx.quadraticCurveTo(18,32,72,0); ctx.fill();
+          ctx.restore();
+        };
+        drawKoi(w*0.42, h*0.42, -0.5, '#C83226', 1.2); drawKoi(w*0.58, h*0.68, 2.5, '#252629', 1.0);
+      } else if (id === 'tom_thuy_mac') {
+        bg('#F4F1E8', '#EBE6D9');
+        const drawSh = (x,y,ang,sc) => {
+          ctx.save(); ctx.translate(x,y); ctx.rotate(ang); ctx.scale(sc,sc);
+          ctx.fillStyle = 'rgba(65,68,66,0.55)'; ctx.beginPath(); ctx.ellipse(24,0,42,15,0,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = 'rgba(28,30,28,0.82)'; ctx.beginPath(); ctx.ellipse(48,-2,15,8,0,0,Math.PI*2); ctx.fill();
+          for(let i=0;i<4;i++){ ctx.fillStyle=`rgba(58,60,58,${0.55-i*0.08})`; ctx.beginPath(); ctx.ellipse(-20-i*16,i*5,14,10-i*1.4,0.3,0,Math.PI*2); ctx.fill(); }
+          ctx.strokeStyle = '#282826'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(62,-4); ctx.lineTo(116,-26); ctx.lineTo(150,-16); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(62,6); ctx.lineTo(112,30); ctx.lineTo(146,24); ctx.stroke();
+          ctx.restore();
+        };
+        drawSh(w*0.32, h*0.34, 0.25, 1.1); drawSh(w*0.54, h*0.64, -0.32, 0.95);
+      } else if (id === 'ngu_ong') {
+        bg('#F3F0E8', '#D7DDD9');
+        ctx.fillStyle = '#252321'; ctx.beginPath(); ctx.moveTo(w*0.18, h*0.74); ctx.quadraticCurveTo(w*0.34, h*0.82, w*0.50, h*0.73); ctx.lineTo(w*0.46, h*0.77); ctx.lineTo(w*0.22, h*0.77); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#383633'; ctx.beginPath(); ctx.ellipse(w*0.32, h*0.69, 18, 24, 0, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#735E46'; ctx.beginPath(); ctx.moveTo(w*0.32, h*0.58); ctx.lineTo(w*0.38, h*0.64); ctx.lineTo(w*0.26, h*0.64); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#1C1917'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(w*0.35, h*0.68); ctx.quadraticCurveTo(w*0.52, h*0.56, w*0.66, h*0.58); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function filterSamples(cat) {
+      state.sampleFilter = cat;
+      document.querySelectorAll('.sample-cat-btn').forEach(b => {
+        b.classList.toggle('bg-bamboo', b.dataset.cat === cat);
+        b.classList.toggle('text-xuan', b.dataset.cat === cat);
+        b.classList.toggle('bg-xuan-dark', b.dataset.cat !== cat);
+        b.classList.toggle('text-ink', b.dataset.cat !== cat);
+      });
+      renderSamplesGrid();
+    }
+
+    function renderSamplesGrid() {
+      const grid = document.getElementById('samples-grid');
+      const list = SAMPLES.filter(s => state.sampleFilter === 'all' || s.tap === state.sampleFilter);
+      grid.innerHTML = list.map(s => `
+        <div onclick="selectSample('${s.id}')" class="cursor-pointer rounded-xl border ${state.currentSampleId === s.id ? 'border-bamboo ring-1 ring-bamboo/40 bg-bamboo/5' : 'border-bronze bg-xuan hover:border-bamboo/50'} p-2 transition flex flex-col gap-1">
+          <div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-xuan-dark">
+            <canvas id="sm-thumb-${s.id}" width="180" height="135" class="w-full h-full object-cover"></canvas>
+            <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-ink/75 text-xuan text-[9px] font-semibold">${s.tapLabel}</span>
+          </div>
+          <div class="text-xs font-bold text-ink truncate">${s.title}</div>
+          <div class="text-[10px] text-ink-muted truncate">${s.layout}</div>
+          <a href="${s.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-[10px] font-semibold text-bamboo hover:underline">Nguồn: ${s.source} ↗</a>
+        </div>
+      `).join('');
+      list.forEach(s => {
+        const c = document.getElementById('sm-thumb-' + s.id);
+        if (c) drawSampleScene(c.getContext('2d'), c.width, c.height, s.id);
+      });
+    }
+
+    function selectSample(id) {
+      const s = SAMPLES.find(x => x.id === id);
+      if (!s) return;
+      state.currentSampleId = s.id;
+      document.getElementById('ink-style').value = s.style;
+      document.getElementById('ink-subject').value = s.subject;
+      document.getElementById('gtv-sample-note').innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div><strong>${s.title}</strong> (${s.tapLabel}) • ${s.layout}<br/>Bút pháp: <strong>${s.brush}</strong></div>
+          <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2.5 py-1 rounded-lg bg-bamboo text-xuan text-[11px] font-semibold">Nguồn ↗</a>
+        </div>`;
+      const src = document.getElementById('ink-source-canvas');
+      src.width = 800; src.height = 600;
+      drawSampleScene(src.getContext('2d'), 800, 600, s.id);
+      renderSamplesGrid();
+      runLocalInkPipeline();
+    }
+
+    // Upload ảnh từ máy tính
+    document.getElementById('ink-file-upload').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const src = document.getElementById('ink-source-canvas');
+          const sc = Math.min(1, 800 / Math.max(img.width, img.height));
+          src.width = Math.round(img.width * sc);
+          src.height = Math.round(img.height * sc);
+          src.getContext('2d').drawImage(img, 0, 0, src.width, src.height);
+          state.currentSampleId = 'custom';
+          runLocalInkPipeline();
+          showToast('Đã nạp ảnh từ Windows và chuyển sang Tranh Thủy Mặc!', 'success');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // =========================================================================
+    // 3. BẢNG VẼ PHÁC THẢO NÉT (NGUỒN C - TẠO TRANH TỪ NÉT VẼ)
+    // =========================================================================
+    const sketchCanvas = document.getElementById('sketch-canvas');
+
+    function setSketchTool(tool) {
+      state.skTool = tool;
+      ['ink', 'dry', 'wash', 'chusa', 'eraser'].forEach(t => {
+        const b = document.getElementById('sk-tool-' + t);
+        b.classList.toggle('bg-ink-brown', t === tool);
+        b.classList.toggle('text-xuan', t === tool);
+        b.classList.toggle('bg-xuan-dark', t !== tool);
+        if (t !== tool) b.classList.add(t === 'chusa' ? 'text-seal' : 'text-ink');
+      });
+    }
+
+    function loadSketchGuide(gId) {
+      state.skGuide = gId;
+      const subjMap = { nui_thuyen: 'son_thuy', canh_truc: 'tu_quan_tu', ca_chep: 'ca_chep', ho_hason: 'ho', dai_bang: 'dai_bang', hoa_sen: 'hoa_sen' };
+      if (subjMap[gId]) document.getElementById('ink-subject').value = subjMap[gId];
+      redrawSketchCanvas();
+      showToast('Đã vẽ khung phác nét mờ — Bạn hãy vẽ bồi thêm nét của mình!', 'info');
+    }
+
+    function redrawSketchCanvas(exportClean = false) {
+      const ctx = sketchCanvas.getContext('2d'), w = sketchCanvas.width, h = sketchCanvas.height;
+      ctx.fillStyle = '#F7F3E9'; ctx.fillRect(0, 0, w, h);
+
+      // Lưới gợi ý mờ (không xuất khi chuyển thành tranh)
+      if (!exportClean) {
+        const gm = document.getElementById('sk-grid-mode').value;
+        ctx.save(); ctx.strokeStyle = 'rgba(47, 82, 65, 0.22)'; ctx.lineWidth = 1.2; ctx.setLineDash([6, 4]);
+        if (gm === 'tamvien') {
+          ctx.beginPath(); ctx.moveTo(0, h*0.33); ctx.lineTo(w, h*0.33); ctx.moveTo(0, h*0.66); ctx.lineTo(w, h*0.66); ctx.stroke();
+        } else if (gm === 'thirds') {
+          ctx.beginPath(); ctx.moveTo(w/3, 0); ctx.lineTo(w/3, h); ctx.moveTo(w*2/3, 0); ctx.lineTo(w*2/3, h);
+          ctx.moveTo(0, h/3); ctx.lineTo(w, h/3); ctx.moveTo(0, h*2/3); ctx.lineTo(w, h*2/3); ctx.stroke();
+        } else if (gm === 'chuchi') {
+          ctx.beginPath(); ctx.moveTo(w*0.18, h*0.85); ctx.bezierCurveTo(w*0.8, h*0.65, w*0.2, h*0.35, w*0.78, h*0.15); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Khung phác nét mờ gợi ý
+      if (state.skGuide) {
+        ctx.save(); ctx.strokeStyle = exportClean ? 'rgba(40,35,30,0.38)' : 'rgba(140,107,50,0.32)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        const g = state.skGuide;
+        if (g === 'nui_thuyen') {
+          ctx.beginPath(); ctx.moveTo(w*0.1, h*0.78); ctx.lineTo(w*0.42, h*0.18); ctx.lineTo(w*0.74, h*0.78); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(w*0.64, h*0.84); ctx.quadraticCurveTo(w*0.74, h*0.9, w*0.86, h*0.84); ctx.stroke();
+        } else if (g === 'canh_truc') {
+          ctx.beginPath(); ctx.moveTo(w*0.24, h*0.92); ctx.lineTo(w*0.72, h*0.12); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(w*0.48, h*0.52); ctx.lineTo(w*0.68, h*0.42); ctx.moveTo(w*0.56, h*0.38); ctx.lineTo(w*0.36, h*0.28); ctx.stroke();
+        } else if (g === 'ca_chep') {
+          ctx.beginPath(); ctx.ellipse(w*0.46, h*0.5, 130, 52, -0.35, 0, Math.PI*2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(w*0.58, h*0.42); ctx.lineTo(w*0.76, h*0.28); ctx.lineTo(w*0.72, h*0.52); ctx.closePath(); ctx.stroke();
+        } else if (g === 'ho_hason') {
+          ctx.beginPath(); ctx.ellipse(w*0.5, h*0.52, 135, 55, 0.25, 0, Math.PI*2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(w*0.34, h*0.46, 42, 0, Math.PI*2); ctx.stroke();
+        } else if (g === 'dai_bang') {
+          ctx.beginPath(); ctx.moveTo(w*0.08, h*0.68); ctx.lineTo(w*0.74, h*0.64); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(w*0.48, h*0.44, 65, 95, 0.25, 0, Math.PI*2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(w*0.42, h*0.24, 24, 0, Math.PI*2); ctx.stroke();
+        } else if (g === 'hoa_sen') {
+          ctx.beginPath(); ctx.ellipse(w*0.46, h*0.72, 175, 68, -0.1, 0, Math.PI*2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(w*0.66, h*0.42, 46, 0, Math.PI*2); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Vẽ toàn bộ nét người dùng
+      state.skStrokes.forEach(st => drawSketchStroke(ctx, st));
+    }
+
+    function drawSketchStroke(ctx, st) {
+      if (st.pts.length < 2) return;
+      ctx.save();
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.lineWidth = st.size;
+      if (st.tool === 'eraser') {
+        ctx.strokeStyle = '#F7F3E9';
+      } else if (st.tool === 'chusa') {
+        ctx.strokeStyle = `rgba(168, 50, 38, ${st.alpha})`;
+      } else if (st.tool === 'wash') {
+        ctx.strokeStyle = `rgba(60, 58, 55, ${st.alpha * 0.28})`;
+        ctx.shadowColor = 'rgba(60, 58, 55, 0.25)'; ctx.shadowBlur = st.size * 0.8;
+      } else if (st.tool === 'dry') {
+        ctx.strokeStyle = `rgba(32, 28, 25, ${st.alpha * 0.72})`;
+        ctx.setLineDash([Math.max(2, st.size * 0.6), Math.max(2, st.size * 0.35)]);
+      } else {
+        ctx.strokeStyle = `rgba(26, 22, 19, ${st.alpha})`;
+      }
+      ctx.beginPath();
+      ctx.moveTo(st.pts[0].x, st.pts[0].y);
+      for (let i = 1; i < st.pts.length; i++) ctx.lineTo(st.pts[i].x, st.pts[i].y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function getSkPt(e) {
+      const r = sketchCanvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: (cx - r.left) * (sketchCanvas.width / r.width), y: (cy - r.top) * (sketchCanvas.height / r.height) };
+    }
+
+    function skStart(e) {
+      e.preventDefault();
+      state.skDrawing = true;
+      const pt = getSkPt(e);
+      state.skCurStroke = {
+        tool: state.skTool,
+        size: parseInt(document.getElementById('sl-sk-size').value, 10),
+        alpha: parseInt(document.getElementById('sl-sk-alpha').value, 10) / 100,
+        pts: [pt]
+      };
+      state.skStrokes.push(state.skCurStroke);
+    }
+    function skMove(e) {
+      if (!state.skDrawing) return;
+      e.preventDefault();
+      state.skCurStroke.pts.push(getSkPt(e));
+      redrawSketchCanvas();
+    }
+    function skEnd() { state.skDrawing = false; }
+
+    sketchCanvas.addEventListener('mousedown', skStart);
+    sketchCanvas.addEventListener('mousemove', skMove);
+    window.addEventListener('mouseup', skEnd);
+    sketchCanvas.addEventListener('touchstart', skStart, { passive: false });
+    sketchCanvas.addEventListener('touchmove', skMove, { passive: false });
+    window.addEventListener('touchend', skEnd);
+
+    function undoSketch() { state.skStrokes.pop(); redrawSketchCanvas(); }
+    function clearSketch() { state.skStrokes = []; state.skGuide = null; redrawSketchCanvas(); }
+
+    function convertSketchToInkPainting() {
+      redrawSketchCanvas(true); // xuất sạch không kèm lưới
+      const src = document.getElementById('ink-source-canvas');
+      src.width = 800; src.height = 600;
+      src.getContext('2d').drawImage(sketchCanvas, 0, 0);
+      redrawSketchCanvas(false);
+      state.currentSampleId = 'sketch';
+      runLocalInkPipeline();
+      showToast('Đã chuyển nét vẽ phác thảo thành Tranh Thủy Mặc trên giấy Tuyên!', 'success');
+    }
+
+    // =========================================================================
+    // 4. ĐỘNG CƠ THỦY MẶC 7 GIAI ĐOẠN (KHÔNG XƯỚNG TÊN)
+    // =========================================================================
+    function fastBoxBlur(src, w, h, radius) {
+      const tmp = new Float32Array(w * h), dst = new Float32Array(w * h);
+      const r = Math.max(1, Math.round(radius)), div = 2 * r + 1;
+      for (let y = 0; y < h; y++) {
+        let sum = 0, row = y * w;
+        for (let i = -r; i <= r; i++) sum += src[row + Math.max(0, Math.min(w - 1, i))];
+        for (let x = 0; x < w; x++) {
+          tmp[row + x] = sum / div;
+          sum += src[row + Math.min(w - 1, x + r + 1)] - src[row + Math.max(0, x - r)];
+        }
+      }
+      for (let x = 0; x < w; x++) {
+        let sum = 0;
+        for (let i = -r; i <= r; i++) sum += tmp[Math.max(0, Math.min(h - 1, i)) * w + x];
+        for (let y = 0; y < h; y++) {
+          dst[y * w + x] = sum / div;
+          sum += tmp[Math.min(h - 1, y + r + 1) * w + x] - tmp[Math.max(0, y - r) * w + x];
+        }
+      }
+      return dst;
+    }
+
+    function hash2D(x, y) { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123; return s - Math.floor(s); }
+    function valueNoise2D(x, y) {
+      const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+      return hash2D(xi, yi) + (hash2D(xi + 1, yi) - hash2D(xi, yi)) * u + (hash2D(xi, yi + 1) - hash2D(xi, yi)) * v
+           + (hash2D(xi, yi) - hash2D(xi + 1, yi) - hash2D(xi, yi + 1) + hash2D(xi + 1, yi + 1)) * u * v;
+    }
+
+    function drawTayNamSeal(ctx, x, y, size) {
+      ctx.save();
+      ctx.fillStyle = '#A83226'; ctx.fillRect(x, y, size, size);
+      ctx.strokeStyle = '#F6F1E5'; ctx.lineWidth = 1.4; ctx.strokeRect(x + 2.5, y + 2.5, size - 5, size - 5);
+      ctx.fillStyle = '#F6F1E5';
+      ctx.font = `bold ${Math.round(size * 0.36)}px "Noto Serif", serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('Tây', x + size / 2, y + size * 0.34);
+      ctx.fillText('Nam', x + size / 2, y + size * 0.68);
+      ctx.restore();
+    }
+
+    function resetInkSliders() {
+      const def = { 'sl-stroke': 65, 'sl-bleed': 50, 'sl-dry': 45, 'sl-mist': 38, 'sl-paper': 52, 'sl-mineral': 50 };
+      const lbl = { 'sl-stroke': 'val-stroke', 'sl-bleed': 'val-bleed', 'sl-dry': 'val-dry', 'sl-mist': 'val-mist', 'sl-paper': 'val-paper', 'sl-mineral': 'val-mineral' };
+      Object.entries(def).forEach(([k, v]) => { document.getElementById(k).value = v; updateSliderLabel(lbl[k], v); });
+      runLocalInkPipeline();
+    }
+    function scheduleLocalInkRender() { clearTimeout(state.renderTimer); state.renderTimer = setTimeout(runLocalInkPipeline, 100); }
+
+    function runLocalInkPipeline() {
+      const t0 = performance.now();
+      const srcCanvas = document.getElementById('ink-source-canvas');
+      const resCanvas = document.getElementById('ink-result-canvas');
+      const w = srcCanvas.width, h = srcCanvas.height;
+      resCanvas.width = w; resCanvas.height = h;
+
+      const sData = srcCanvas.getContext('2d').getImageData(0, 0, w, h).data;
+      const rCtx = resCanvas.getContext('2d');
+      const outImg = rCtx.createImageData(w, h), out = outImg.data;
+
+      const style = document.getElementById('ink-style').value;
+      const strokeAmt = document.getElementById('sl-stroke').value / 100;
+      const bleedAmt = document.getElementById('sl-bleed').value / 100;
+      const dryAmt = document.getElementById('sl-dry').value / 100;
+      const mistAmt = document.getElementById('sl-mist').value / 100;
+      const paperAmt = document.getElementById('sl-paper').value / 100;
+      const mineralAmt = document.getElementById('sl-mineral').value / 100;
+
+      const n = w * h, lum = new Float32Array(n);
+      for (let i = 0; i < n; i++) lum[i] = 0.299 * sData[i*4] + 0.587 * sData[i*4+1] + 0.114 * sData[i*4+2];
+
+      const smooth = fastBoxBlur(fastBoxBlur(lum, w, h, style === 'congbut' ? 1 : 2), w, h, style === 'batmac' ? 4 : 2);
+      const blurS = fastBoxBlur(lum, w, h, 1);
+      const blurL = fastBoxBlur(lum, w, h, style === 'congbut' ? 2 : 4);
+      const bleedField = fastBoxBlur(smooth, w, h, Math.max(2, Math.round(2 + bleedAmt * 8)));
+
+      for (let y = 0; y < h; y++) {
+        const ny = y / h;
+        for (let x = 0; x < w; x++) {
+          const idx = y * w + x, p = idx * 4, nx = x / w;
+          const dog = blurS[idx] - 0.96 * blurL[idx];
+          const phiMask = dryAmt > 0.05 && valueNoise2D(x * 0.08, y * 0.22) > (1 - dryAmt * 0.55) ? 0.34 : 1.0;
+          const edgeInk = dog < -1.4 ? Math.min(255, (-dog) * (5.5 + strokeAmt * 10)) * phiMask : 0;
+
+          let baseL = smooth[idx] * (1 - bleedAmt * 0.45) + Math.min(smooth[idx], bleedField[idx] + valueNoise2D(x * 0.035, y * 0.035) * 22) * (bleedAmt * 0.45);
+          const edgeDist = Math.hypot(nx - 0.5, ny - 0.5);
+          let val = Math.min(248, baseL + mistAmt * (style === 'batmac' ? 68 : 48) * (0.4 + edgeDist * 0.9) + (baseL > (218 - mistAmt * 40) ? 44 : 0));
+
+          if (style === 'mocban') val = val < 115 ? 34 : val < 175 ? 128 : 244;
+          else val = val * 0.68 + (Math.round(val / 44) * 44) * 0.32;
+
+          const inkVal = Math.max(16, Math.min(246, val - edgeInk * (style === 'congbut' || style === 'mocban' ? 0.9 : 0.68)));
+          const fiber = (valueNoise2D(x * 0.28, y * 0.04) - 0.5) * 14 * paperAmt + (hash2D(x, y) - 0.5) * 8 * paperAmt;
+          const vig = edgeDist * edgeDist * 26 * paperAmt;
+          const ratio = inkVal / 246;
+          let r = (246 - vig * 0.45 + fiber) * ratio;
+          let g = (240 - vig * 0.55 + fiber) * ratio;
+          let b = (226 - vig * 0.75 + fiber) * ratio;
+
+          const oR = sData[p], oG = sData[p+1], oB = sData[p+2];
+          if (mineralAmt > 0.05) {
+            const red = oR - Math.max(oG, oB);
+            if (red > 30) {
+              const t = Math.min(0.85, (red / 105) * (0.4 + mineralAmt * 0.55));
+              r = r * (1 - t) + Math.min(220, oR * 0.92) * t;
+              g = g * (1 - t) + (oG * 0.76) * t;
+              b = b * (1 - t) + (oB * 0.70) * t;
+            } else if (style === 'bactong' && inkVal < 210 && inkVal > 60) {
+              r = Math.max(0, r - 9 * mineralAmt); g = Math.min(242, g + 8 * mineralAmt); b = Math.min(238, b + 6 * mineralAmt);
+            }
+          }
+          out[p] = Math.max(0, Math.min(255, r));
+          out[p+1] = Math.max(0, Math.min(255, g));
+          out[p+2] = Math.max(0, Math.min(255, b));
+          out[p+3] = 255;
+        }
+      }
+      rCtx.putImageData(outImg, 0, 0);
+
+      // Chỉ đóng Triện Đỏ "Tây Nam" khi bật checkbox (tuyệt đối KHÔNG xướng tên)
+      if (document.getElementById('ink-seal-toggle').checked) {
+        drawTayNamSeal(rCtx, w - 58, h - 58, 38);
+      }
+      document.getElementById('ink-engine-badge').textContent = 'Động cơ Cục Bộ 7 Giai Đoạn';
+      document.getElementById('ink-render-time').textContent = `${Math.round(performance.now() - t0)} ms`;
+      syncInkSplitWidth();
+      computeInkMetricsOnly();
+      updateRelatedPaintings();
+      generateStandardPrompts();
+    }
+
+    function updateInkSplit(val) {
+      document.getElementById('ink-compare-before').style.width = val + '%';
+      document.getElementById('ink-compare-line').style.left = val + '%';
+      syncInkSplitWidth();
+    }
+    function syncInkSplitWidth() {
+      const box = document.getElementById('ink-compare-box'), src = document.getElementById('ink-source-canvas');
+      if (box && box.offsetWidth) src.style.width = box.offsetWidth + 'px';
+    }
+    window.addEventListener('resize', syncInkSplitWidth);
+
+    // =========================================================================
+    // 5. TRÌNH TẠO ĐỀ XUẤT PROMPT TRANH THỦY MẶC
+    // =========================================================================
+    const SUBJECT_LABELS = {
+      son_thuy: { vi: 'sơn thủy núi non mây mù và dòng sông', en: 'majestic Chinese shanshui mountain landscape with misty peaks and tranquil river' },
+      ho: { vi: 'mãnh hổ hạ sơn uy dũng trên vách đá', en: 'powerful crouching tiger descending a rocky mountain slope' },
+      trau: { vi: 'trâu nước đằm mình và mục đồng làng quê', en: 'serene water buffalo wading in misty river with a young herdboy' },
+      de: { vi: 'đàn dê núi thanh bình trên triền đá', en: 'three mountain goats grazing gracefully on a rocky hill' },
+      dai_bang: { vi: 'chim đại bàng hùng ưng đậu trên cành tùng cổ thụ', en: 'majestic eagle perched proudly on an ancient pine branch' },
+      ca_chep: { vi: 'đàn cá chép bơi lội uyển chuyển trong làn nước trong', en: 'graceful koi carp swimming in flowing ink water ripples' },
+      tom: { vi: 'đàn tôm thủy mặc trong suốt tinh tế', en: 'translucent ink-wash swimming shrimps in Qi Baishi five-tone ink style' },
+      con_trung: { vi: 'côn trùng thảo trùng tinh xảo (bọ ngựa, chuồn chuồn, bướm, dế) bên hoa cỏ', en: 'delicate insects (mantis, dragonfly, butterfly, cricket) amidst ink botanical foliage' },
+      hoa_sen: { vi: 'đầm hoa sen nở rộ với lá sen bát mặc', en: 'blooming lotus flowers with large splashed-ink lotus leaves' },
+      tu_quan_tu: { vi: 'tứ quân tử Mai Lan Cúc Trúc thanh cao', en: 'traditional Four Gentlemen (bamboo, plum blossom, orchid, chrysanthemum)' },
+      hac_chim: { vi: 'đôi hạc tiên bên cành tùng cổ', en: 'elegant red-crowned cranes beside ancient pine trees' },
+      nhan_vat: { vi: 'ngư ông độc điếu trên con thuyền nhỏ giữa mặt hồ sương khói', en: 'solitary fisherman in a small wooden boat on a vast misty lake' }
+    };
+
+    function setPromptLang(lang) {
+      state.promptLang = lang;
+      document.getElementById('pr-lang-en').className = lang === 'en' ? 'px-2 py-0.5 rounded-md bg-xuan-card text-ink shadow-2xs' : 'px-2 py-0.5 rounded-md text-ink-muted';
+      document.getElementById('pr-lang-vi').className = lang === 'vi' ? 'px-2 py-0.5 rounded-md bg-xuan-card text-ink shadow-2xs' : 'px-2 py-0.5 rounded-md text-ink-muted';
+      generateStandardPrompts();
+    }
+
+    function generateStandardPrompts() {
+      const subj = document.getElementById('ink-subject').value;
+      const sInfo = SUBJECT_LABELS[subj] || SUBJECT_LABELS.son_thuy;
+      const styleMap = {
+        bactong: ['Sơn Thủy Bắc Tống', 'Northern Song Dynasty classical ink wash painting'],
+        tayi: ['Tả Ý Phóng Khoáng', 'expressive Xieyi freehand Chinese ink wash painting'],
+        congbut: ['Công Bút Tinh Tế', 'meticulous Gongbi fine-line Chinese ink painting'],
+        batmac: ['Tứ Quân Tử & Bát Mặc', 'spontaneous splashed-ink (Pomo) Chinese ink painting'],
+        mocban: ['Mặc Khắc Giới Tử Viên', 'Mustard Seed Garden Manual traditional woodblock ink print']
+      };
+      const [stVi, stEn] = styleMap[document.getElementById('ink-style').value] || styleMap.tayi;
+      const strict = document.getElementById('pr-strict-lock').checked;
+      const ws = state.inkStats.fiveTones[4];
+
+      if (state.promptLang === 'en') {
+        document.getElementById('out-prompt-main').value =
+          `${strict ? 'Keep exact composition of the sketch/image. ' : ''}Authentic ${stEn} depicting ${sInfo.en}, five shades of sumi ink, wet ink bleed on aged Xuan paper, ${ws}% poetic negative space (Liu Bai), subtle mineral vermilion accent, no text, no signature.`;
+      } else {
+        document.getElementById('out-prompt-main').value =
+          `${strict ? 'Giữ chặt bố cục từ nét phác thảo/ảnh gốc. ' : ''}Tranh thủy mặc phong cách ${stVi} mô tả ${sInfo.vi}, đủ Ngũ Sắc Mặc, mực loang tự nhiên trên giấy Tuyên cổ, khoảng ${ws}% Lưu Bạch, điểm nhẹ sắc Chu Sa, không chữ ký.`;
+      }
+    }
+
+    async function runGeminiSketchPrompt() {
+      const btn = document.getElementById('btn-gemini-prompt');
+      btn.textContent = '⏳...';
+      try {
+        const c = state.activeInputSource === 'sketch' ? sketchCanvas : document.getElementById('ink-source-canvas');
+        const langReq = state.promptLang === 'en' ? 'English' : 'Vietnamese';
+        const txt = await callGeminiVision(
+          `Look at this sketch/image and write ONE concise, evocative prompt (max 45 words) in ${langReq} to transform it into a masterpiece Traditional Chinese Ink Wash Painting (keeping the exact composition, Xuan paper texture, five ink tones, no text/signature). Return ONLY the prompt.`,
+          c.toDataURL('image/png').split(',')[1]
+        );
+        document.getElementById('out-prompt-main').value = txt.trim();
+        showToast('Gemini AI đã viết Prompt tinh gọn từ nét vẽ/ảnh!', 'success');
+      } catch {
+        generateStandardPrompts();
+        showToast('Đang chạy Offline — Đã tạo Prompt tinh gọn Cục Bộ.', 'info');
+      } finally {
+        btn.textContent = '🪄 AI Gợi Ý';
+      }
+    }
+
+    // =========================================================================
+    // 6. CSDL 26+ TRANH KINH ĐIỂN BÁM SÁT CHỦ ĐỀ + THE MET MUSEUM API
+    // =========================================================================
+    const CLASSIC_PAINTINGS = [
+      { subj: 'son_thuy', title: 'Khê Sơn Hành Lữ Đồ (Travelers among Mountains and Streams)', master: 'Phạm Khoan', era: 'Bắc Tống', ws: 32, brush: 'Vũ Điểm Thuân & Cao Viễn', museum: 'https://theme.npm.edu.tw/opendata/', doc: 'https://www.comuseum.com/painting/masters/fan-kuan/', video: 'https://www.youtube.com/results?search_query=Fan+Kuan+Chinese+landscape+ink+painting+technique' },
+      { subj: 'son_thuy', title: 'Tảo Xuân Đồ (Early Spring)', master: 'Quách Hy', era: 'Bắc Tống', ws: 44, brush: 'Vân Đầu Thuân & Tam Viễn Pháp', museum: 'https://theme.npm.edu.tw/opendata/', doc: 'https://www.comuseum.com/painting/masters/guo-xi/', video: 'https://www.youtube.com/results?search_query=Guo+Xi+Early+Spring+brushwork+tutorial' },
+      { subj: 'son_thuy', title: 'Sơn Kính Xuân Hành (On a Mountain Path in Spring)', master: 'Mã Viễn', era: 'Nam Tống', ws: 65, brush: 'Đại Phủ Phách & Nhất Giác Lưu Bạch', museum: 'https://www.metmuseum.org/essays/landscape-painting-in-chinese-art', doc: 'https://www.comuseum.com/painting/masters/ma-yuan/', video: 'https://www.youtube.com/results?search_query=Ma+Yuan+axe+cut+strokes+ink+painting' },
+      { subj: 'son_thuy', title: 'Phú Xuân Sơn Cư Đồ (Dwelling in the Fuchun Mountains)', master: 'Hoàng Công Vọng', era: 'Nhà Nguyên', ws: 48, brush: 'Phi Ma Thuân & Bình Viễn', museum: 'https://www.comuseum.com/painting/masters/huang-gongwang/', doc: 'https://www.metmuseum.org/essays/chinese-painting', video: 'https://www.youtube.com/results?search_query=Huang+Gongwang+hemp+fiber+strokes+tutorial' },
+      { subj: 'ho', title: 'Sơn Quân Uy Phong (Tiger in Ink)', master: 'Trương Thiện Tử', era: 'Cận đại', ws: 42, brush: 'Ti Khâu vằn hổ & Bút lực Tả Ý', museum: 'https://www.metmuseum.org/art/collection/search?q=tiger+chinese+ink+painting', doc: 'https://commons.wikimedia.org/wiki/Category:Tigers_in_Chinese_art', video: 'https://www.youtube.com/results?search_query=Chinese+ink+painting+tiger+brushwork+tutorial' },
+      { subj: 'ho', title: 'Lão Hổ Hạ Sơn (Descending Tiger)', master: 'Cao Kỳ Bội', era: 'Nhà Thanh', ws: 50, brush: 'Chỉ Họa & Khô Mặc uy mãnh', museum: 'https://asia.si.edu/explore-art-culture/collections/', doc: 'https://www.metmuseum.org/art/collection/search?q=Gao+Qipei', video: 'https://www.youtube.com/results?search_query=how+to+paint+tiger+chinese+brush+painting' },
+      { subj: 'ho', title: 'Tùng Lâm Mãnh Hổ (Tiger in Pine Forest)', master: 'Mục Khê (Muqi)', era: 'Nam Tống', ws: 55, brush: 'Thiền Mặc & Bát Mặc mềm mại', museum: 'https://commons.wikimedia.org/wiki/Category:Muqi', doc: 'https://www.comuseum.com/painting/masters/muqi/', video: 'https://www.youtube.com/results?search_query=Muqi+tiger+ink+painting+technique' },
+      { subj: 'trau', title: 'Mục Ngưu Đồ (Water Buffalo and Herdboy)', master: 'Lý Khả Nhiễm', era: 'Hiện đại', ws: 46, brush: 'Đại Bút Bát Mặc tả khối trâu đen', museum: 'https://commons.wikimedia.org/wiki/Category:Water_buffalo_in_Chinese_art', doc: 'https://www.comuseum.com/painting/masters/li-keran/', video: 'https://www.youtube.com/results?search_query=Li+Keran+water+buffalo+ink+painting+tutorial' },
+      { subj: 'trau', title: 'Ngũ Ngưu Đồ (Five Oxen)', master: 'Hàn Hoảng', era: 'Nhà Đường', ws: 60, brush: 'Công Bút tinh tế & Bố cục hoành phúc', museum: 'https://commons.wikimedia.org/wiki/File:Five_Oxen.jpg', doc: 'https://www.comuseum.com/painting/masters/han-huang/', video: 'https://www.youtube.com/results?search_query=Chinese+brush+painting+water+buffalo+tutorial' },
+      { subj: 'trau', title: 'Thu Giang Mục Ngưu (Herding Buffalo by Autumn River)', master: 'Lý Đường', era: 'Nam Tống', ws: 45, brush: 'Phủ Phách & Nét tả thực sinh động', museum: 'https://theme.npm.edu.tw/opendata/', doc: 'https://www.comuseum.com/painting/masters/li-tang/', video: 'https://www.youtube.com/results?search_query=sumi+e+water+buffalo+ink+painting' },
+      { subj: 'de', title: 'Nhị Dương Đồ (Sheep and Goat)', master: 'Triệu Mạnh Phủ', era: 'Nhà Nguyên', ws: 68, brush: 'Thư Pháp nhập họa & Khô Bút tả lông', museum: 'https://asia.si.edu/explore-art-culture/collections/', doc: 'https://www.comuseum.com/painting/masters/zhao-mengfu/', video: 'https://www.youtube.com/results?search_query=Zhao+Mengfu+sheep+and+goat+ink+painting' },
+      { subj: 'de', title: 'Tam Dương Khai Thái (Three Rams)', master: 'Chu Chiêm Cơ', era: 'Nhà Minh', ws: 45, brush: 'Công Bút kết hợp Tả Ý tam giác', museum: 'https://www.metmuseum.org/art/collection/search?q=goat+sheep+chinese+painting', doc: 'https://commons.wikimedia.org/wiki/Category:Goats_in_Chinese_art', video: 'https://www.youtube.com/results?search_query=Chinese+brush+painting+goat+sheep+tutorial' },
+      { subj: 'de', title: 'Mục Dương Đồ (Shepherd with Goats)', master: 'Tề Bạch Thạch', era: 'Cận đại', ws: 55, brush: 'Đại Tả Ý phóng khoáng', museum: 'https://www.comuseum.com/painting/masters/qi-baishi/', doc: 'https://www.metmuseum.org/essays/chinese-painting', video: 'https://www.youtube.com/results?search_query=Chinese+ink+painting+goat+tutorial' },
+      { subj: 'dai_bang', title: 'Tùng Ưng Đồ (Eagle on Pine)', master: 'Phan Thiên Thọ', era: 'Hiện đại', ws: 48, brush: 'Trắc Phong cánh vuông & Thiết Tuyến vuốt', museum: 'https://www.metmuseum.org/art/collection/search?q=eagle+hawk+chinese+ink+painting', doc: 'https://commons.wikimedia.org/wiki/Category:Pan_Tianshou', video: 'https://www.youtube.com/results?search_query=Chinese+brush+painting+eagle+tutorial' },
+      { subj: 'dai_bang', title: 'Hùng Ưng Độc Lập (Lone Eagle)', master: 'Từ Bi Hồng', era: 'Hiện đại', ws: 52, brush: 'Bút lực Tây-Đông kết hợp tả lông cánh', museum: 'https://www.comuseum.com/painting/masters/xu-beihong/', doc: 'https://commons.wikimedia.org/wiki/Category:Xu_Beihong', video: 'https://www.youtube.com/results?search_query=Xu+Beihong+eagle+ink+painting+tutorial' },
+      { subj: 'dai_bang', title: 'Cổ Mộc Thương Ưng (Eagle on Old Tree)', master: 'Bát Đại Sơn Nhân', era: 'Nhà Thanh', ws: 62, brush: 'Giản bút cực giản & Ánh mắt sắc lạnh', museum: 'https://www.metmuseum.org/art/collection/search?q=Bada+Shanren', doc: 'https://www.comuseum.com/painting/masters/bada-shanren/', video: 'https://www.youtube.com/results?search_query=Bada+Shanren+eagle+brushwork' },
+      { subj: 'ca_chep', title: 'Lạc Hoa Du Ngư Đồ (Fish Swimming amid Falling Flowers)', master: 'Lưu Thái', era: 'Bắc Tống', ws: 58, brush: 'Mạt Cốt & Chuyển động chữ S', museum: 'https://commons.wikimedia.org/wiki/Category:Fish_in_Chinese_art', doc: 'https://www.metmuseum.org/art/collection/search?q=fish+chinese+ink+painting', video: 'https://www.youtube.com/results?search_query=Chinese+brush+painting+koi+fish+tutorial' },
+      { subj: 'ca_chep', title: 'Ngư Lạc Đồ (Joy of Fish)', master: 'Bát Đại Sơn Nhân', era: 'Nhà Thanh', ws: 66, brush: 'Lưu Bạch mặt nước tuyệt đối', museum: 'https://www.metmuseum.org/art/collection/search?q=Bada+Shanren+fish', doc: 'https://www.comuseum.com/painting/masters/bada-shanren/', video: 'https://www.youtube.com/results?search_query=sumi+e+koi+carp+ink+wash+tutorial' },
+      { subj: 'ca_chep', title: 'Cửu Ngư Quần Hội (Nine Carp)', master: 'Trương Hán Minh', era: 'Việt Nam', ws: 46, brush: 'Thủy mặc Việt giàu sắc Chu Sa', museum: 'https://vnfam.vn/', doc: 'https://vi.wikipedia.org/wiki/Tr%C6%B0%C6%A1ng_H%C3%A1n_Minh', video: 'https://www.youtube.com/results?search_query=v%E1%BA%BD+c%C3%A1+ch%C3%A9p+th%E1%BB%A7y+m%E1%BA%B7c' },
+      { subj: 'tom', title: 'Mặc Hà Đồ (Ink Shrimps)', master: 'Tề Bạch Thạch', era: 'Cận đại', ws: 62, brush: 'Ngũ Sắc Mặc trong suốt & Râu tôm linh hoạt', museum: 'https://www.comuseum.com/painting/masters/qi-baishi/', doc: 'https://www.metmuseum.org/art/collection/search?q=Qi+Baishi', video: 'https://www.youtube.com/results?search_query=Qi+Baishi+shrimp+ink+painting+tutorial' },
+      { subj: 'tom', title: 'Du Hà Hí Thủy (Playful Shrimps)', master: 'Tề Bạch Thạch', era: 'Cận đại', ws: 58, brush: 'Tiêu Mặc chấm mắt & Đạm Mặc thân', museum: 'https://commons.wikimedia.org/wiki/Category:Qi_Baishi', doc: 'https://www.comuseum.com/painting/masters/qi-baishi/', video: 'https://www.youtube.com/results?search_query=how+to+paint+shrimp+chinese+ink+brush' },
+      { subj: 'con_trung', title: 'Thảo Trùng Sách (Album of Insects and Plants)', master: 'Tề Bạch Thạch', era: 'Cận đại', ws: 50, brush: 'Công Bút Thảo Trùng kết hợp Đại Tả Ý', museum: 'https://www.comuseum.com/painting/masters/qi-baishi/', doc: 'https://www.metmuseum.org/art/collection/search?q=Qi+Baishi+insects', video: 'https://www.youtube.com/results?search_query=Chinese+brush+painting+insects+mantis+dragonfly+tutorial' },
+      { subj: 'con_trung', title: 'Tảo Thu Đồ (Early Autumn — Dragonflies & Insects)', master: 'Tiền Tuyển', era: 'Nhà Nguyên', ws: 56, brush: 'Công Bút tinh vi cánh chuồn chuồn', museum: 'https://commons.wikimedia.org/wiki/Category:Chinese_paintings_of_insects', doc: 'https://www.comuseum.com/painting/masters/qian-xuan/', video: 'https://www.youtube.com/results?search_query=Gongbi+insects+butterfly+chinese+painting+tutorial' },
+      { subj: 'hoa_sen', title: 'Mặc Hà Đồ (Ink Lotus)', master: 'Bát Đại Sơn Nhân', era: 'Nhà Thanh', ws: 55, brush: 'Bát Mặc lá sen & Nét cuống thanh mảnh', museum: 'https://www.metmuseum.org/art/collection/search?q=lotus+ink+painting', doc: 'https://www.comuseum.com/painting/masters/bada-shanren/', video: 'https://www.youtube.com/results?search_query=Chinese+brush+painting+lotus+ink+tutorial' },
+      { subj: 'hoa_sen', title: 'Hương Viễn Ích Thanh (Splashed-Color Lotus)', master: 'Trương Đại Thiên', era: 'Hiện đại', ws: 44, brush: 'Bát Mặc Bát Thải phóng khoáng', museum: 'https://www.metmuseum.org/art/collection/search?q=Zhang+Daqian+lotus', doc: 'https://www.comuseum.com/painting/masters/zhang-daqian/', video: 'https://www.youtube.com/results?search_query=Zhang+Daqian+lotus+ink+painting+tutorial' },
+      { subj: 'tu_quan_tu', title: 'Mặc Trúc Đồ (Ink Bamboo)', master: 'Trịnh Bản Kiều', era: 'Nhà Thanh', ws: 54, brush: 'Phân Tự & Giới Tự lá trúc sắc nét', museum: 'https://www.metmuseum.org/art/collection/search/63201', doc: 'https://www.comuseum.com/painting/masters/zheng-xie/', video: 'https://www.youtube.com/results?search_query=Chinese+brush+painting+bamboo+Four+Gentlemen+tutorial' },
+      { subj: 'tu_quan_tu', title: 'Giới Tử Viên Tứ Quân Tử Phổ', master: 'Vương Khái', era: 'Nhà Thanh (1679)', ws: 52, brush: 'Chuẩn mực Mai – Lan – Cúc – Trúc', museum: 'https://www.metmuseum.org/art/collection/search/63207', doc: 'https://www.comuseum.com/painting/subjects/four-gentlemen/', video: 'https://www.youtube.com/results?search_query=Mustard+Seed+Garden+Manual+bamboo+plum+orchid+tutorial' },
+      { subj: 'hac_chim', title: 'Tùng Hạc Trường Xuân (Cranes and Pine)', master: 'Thẩm Thuyên', era: 'Nhà Thanh', ws: 42, brush: 'Lưu Bạch thân hạc & Điểm Chu Sa', museum: 'https://www.metmuseum.org/art/collection/search?q=cranes+chinese+ink+painting', doc: 'https://www.comuseum.com/painting/subjects/birds-and-flowers/', video: 'https://www.youtube.com/results?search_query=Chinese+brush+painting+crane+pine+tutorial' },
+      { subj: 'nhan_vat', title: 'Hàn Giang Độc Điếu Đồ (Angler on a Wintry Lake)', master: 'Mã Viễn', era: 'Nam Tống', ws: 75, brush: 'Lưu Bạch cực đại & Giản bút nhân vật', museum: 'https://theme.npm.edu.tw/opendata/', doc: 'https://www.comuseum.com/painting/masters/ma-yuan/', video: 'https://www.youtube.com/results?search_query=Ma+Yuan+Angler+on+a+Wintry+Lake+analysis' }
+    ];
+
+    function updateRelatedPaintings() {
+      const subj = document.getElementById('ink-subject').value;
+      const curWs = state.inkStats.fiveTones[4];
+
+      // Tính điểm tương đồng: ưu tiên tuyệt đối cùng chủ đề + độ gần tỷ lệ Lưu Bạch
+      const scored = CLASSIC_PAINTINGS.map(p => {
+        let score = p.subj === subj ? 82 : 45;
+        score += Math.max(0, 16 - Math.round(Math.abs(p.ws - curWs) * 0.4));
+        return { ...p, score: Math.min(98, score) };
+      }).sort((a, b) => b.score - a.score).slice(0, 3);
+
+      document.getElementById('related-paintings-grid').innerHTML = scored.map(p => `
+        <div class="rounded-xl border border-bronze bg-xuan p-4 flex flex-col justify-between gap-3 hover:border-bamboo transition">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-bamboo/15 text-bamboo text-[10px] font-bold">Khớp ${p.score}%</span>
+              <span class="text-[11px] font-semibold text-gold">${p.master} • ${p.era}</span>
+            </div>
+            <h4 class="font-serif font-bold text-sm text-ink leading-snug">${p.title}</h4>
+            <p class="text-[11px] text-ink-muted leading-relaxed">
+              <strong>Bám sát tranh bạn tạo:</strong> Cùng chủ đề & tỷ lệ Lưu Bạch (~${p.ws}%).<br/>
+              <strong>Bút pháp cần học:</strong> ${p.brush}.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-bronze/60 text-[11px]">
+            <a href="${p.museum}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-bamboo text-xuan font-semibold hover:bg-bamboo-dark">Tranh Gốc ↗</a>
+            <a href="${p.doc}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-bronze bg-xuan-card text-ink font-semibold hover:bg-xuan-dark">Tài Liệu ↗</a>
+            <a href="${p.video}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-seal/30 bg-seal/10 text-seal font-semibold hover:bg-seal hover:text-xuan">Video Bút Pháp ↗</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Gọi trực tiếp The Met Museum Open Access API theo chủ đề hiện tại
+    async function fetchMetMuseumCC0() {
+      const sec = document.getElementById('met-api-section');
+      const grid = document.getElementById('met-api-grid');
+      const status = document.getElementById('met-api-status');
+      sec.classList.remove('hidden');
+      status.textContent = 'Đang kết nối The Met Museum Open Access API...';
+      grid.innerHTML = '<div class="col-span-full text-xs text-ink-muted py-4 text-center ink-pulse">Đang tải ảnh gốc CC0 từ Bảo tàng The Met...</div>';
+
+      const qMap = {
+        son_thuy: 'chinese landscape ink painting', ho: 'chinese tiger painting', trau: 'chinese water buffalo painting',
+        de: 'chinese goat sheep painting', dai_bang: 'chinese eagle hawk painting', ca_chep: 'chinese carp fish ink painting',
+        tom: 'chinese shrimp ink painting', con_trung: 'chinese insect butterfly dragonfly painting',
+        hoa_sen: 'chinese lotus ink painting', tu_quan_tu: 'chinese bamboo plum orchid ink painting',
+        hac_chim: 'chinese crane pine painting', nhan_vat: 'chinese fisherman landscape ink painting'
+      };
+      const q = encodeURIComponent(qMap[document.getElementById('ink-subject').value] || 'chinese ink painting');
+
+      try {
+        const res = await fetch(`https://collectionapi.metmuseum.org/public/collection/v1/search?hasImages=true&q=${q}`);
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        const ids = (data.objectIDs || []).slice(0, 8);
+        const objs = (await Promise.all(ids.map(async id => {
+          try {
+            const r = await fetch(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`);
+            return r.ok ? await r.json() : null;
+          } catch { return null; }
+        }))).filter(o => o && o.primaryImageSmall).slice(0, 4);
+
+        if (!objs.length) throw new Error();
+        status.textContent = `Đã tìm thấy ${objs.length} tác phẩm CC0 từ The Met`;
+        grid.innerHTML = objs.map(o => `
+          <a href="${o.objectURL}" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-bronze bg-xuan p-2.5 hover:border-bamboo transition flex flex-col gap-2">
+            <img src="${o.primaryImageSmall}" alt="${o.title}" class="w-full h-36 object-cover rounded-lg bg-xuan-dark" loading="lazy" />
+            <div class="text-xs font-bold text-ink line-clamp-2">${o.title}</div>
+            <div class="text-[10px] text-ink-muted">${o.artistDisplayName || 'Khuyết danh'} • ${o.objectDate || ''}</div>
+            <span class="text-[10px] font-semibold text-bamboo">Xem trên metmuseum.org ↗</span>
+          </a>
+        `).join('');
+        showToast('Đã tải thành công tranh gốc CC0 từ The Met Museum!', 'success');
+      } catch {
+        status.textContent = 'Đang chạy Offline hoặc bị chặn mạng';
+        grid.innerHTML = `<div class="col-span-full p-4 rounded-xl bg-xuan border border-bronze text-xs text-ink-muted">Không thể kết nối trực tuyến tới The Met API lúc này. Bạn vẫn có thể xem 3 tác phẩm kinh điển được đề xuất sẵn ở trên hoặc mở trực tiếp <a href="https://www.metmuseum.org/art/collection" target="_blank" class="text-bamboo font-bold underline">The Met Collection ↗</a>.</div>`;
+      }
+    }
+
+    async function runGeminiDetectSubject() {
+      const btn = document.getElementById('btn-gemini-detect');
+      btn.textContent = '⏳ AI đang nhận diện...';
+      try {
+        const c = document.getElementById('ink-result-canvas');
+        const txt = await callGeminiVision(
+          `Nhìn bức tranh thủy mặc này và chọn ĐÚNG 1 mã chủ đề phù hợp nhất trong danh sách sau: son_thuy, ho, trau, de, dai_bang, ca_chep, tom, con_trung, hoa_sen, tu_quan_tu, hac_chim, nhan_vat. Chỉ trả về đúng mã chủ đề đó.`,
+          c.toDataURL('image/png').split(',')[1]
+        );
+        const key = Object.keys(SUBJECT_LABELS).find(k => txt.toLowerCase().includes(k));
+        if (key) {
+          document.getElementById('ink-subject').value = key;
+          updateRelatedPaintings();
+          generateStandardPrompts();
+          showToast(`Gemini AI nhận diện chủ đề: ${SUBJECT_LABELS[key].vi}`, 'success');
+        }
+      } catch {
+        showToast('Đang chạy Offline — Hãy chọn chủ đề thủ công ở ô "Chủ đề" để cập nhật danh họa.', 'info');
+      } finally {
+        btn.textContent = '🧠 Gemini AI Nhận Diện Chủ Đề & Đề Xuất Danh Họa';
+      }
+    }
+
+    // =========================================================================
+    // 7. TAB 2: PHÂN TÍCH CÚ PHÁP BỐ CỤC
+    // =========================================================================
+    function computeInkMetricsOnly() {
+      const c = document.getElementById('ink-result-canvas');
+      const w = c.width, h = c.height;
+      const d = c.getContext('2d').getImageData(0, 0, w, h).data;
+      let t = [0, 0, 0, 0, 0], lW = 0, rW = 0, topW = 0, botW = 0, sumW = 0, sumX = 0, sumY = 0;
+      const total = w * h;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          const lum = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
+          if (lum < 55) t[0]++; else if (lum < 105) t[1]++; else if (lum < 155) t[2]++; else if (lum < 205) t[3]++; else t[4]++;
+          const iw = Math.max(0, 245 - lum);
+          sumW += iw; sumX += x * iw; sumY += y * iw;
+          if (x < w / 2) lW += iw; else rW += iw;
+          if (y < h / 2) topW += iw; else botW += iw;
+        }
+      }
+      const five = t.map(v => Math.round((v / total) * 100));
+      const lr = [Math.round((lW / (lW + rW || 1)) * 100), Math.round((rW / (lW + rW || 1)) * 100)];
+      const tb = [Math.round((topW / (topW + botW || 1)) * 100), Math.round((botW / (topW + botW || 1)) * 100)];
+      let autoLayout = 'Cân Bằng Hư Thực';
+      if (five[4] > 60) autoLayout = 'Nhất Giác / Lưu Bạch Cực Đại';
+      else if (tb[1] > 62) autoLayout = 'Thượng Hư Hạ Thực / Bình Viễn';
+      else if (Math.abs(lr[0] - lr[1]) > 20) autoLayout = 'Tà Giáng / Đường Chéo Động';
+      else autoLayout = 'Cao Viễn / Tam Giác Vững Chắc';
+
+      state.inkStats = { fiveTones: five, lr, tb, com: [sumW ? (sumX / sumW) / w : 0.5, sumW ? (sumY / sumW) / h : 0.5], layoutName: autoLayout };
+    }
+
+    function computeInkMetricsAndDraw() {
+      computeInkMetricsOnly();
+      const { fiveTones: five, lr, tb, com, layoutName } = state.inkStats;
+      document.getElementById('detected-layout-badge').textContent = layoutName;
+      const labels = [['Tiêu Mặc', '#141311'], ['Nồng Mặc', '#3A3834'], ['Trọng Mặc', '#6D6962'], ['Đạm Mặc', '#A8A296'], ['Thanh / Lưu Bạch', '#2F5241']];
+      document.getElementById('five-ink-bars').innerHTML = labels.map(([nm, col], idx) => `
+        <div><div class="flex justify-between mb-1"><span>${nm}</span><strong>${five[idx]}%</strong></div>
+        <div class="w-full h-2 bg-xuan-dark rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${five[idx]}%; background:${col}"></div></div></div>
+      `).join('');
+      document.getElementById('metric-lr').textContent = `${lr[0]}% / ${lr[1]}%`;
+      document.getElementById('metric-tb').textContent = `${tb[0]}% / ${tb[1]}%`;
+      document.getElementById('metric-com').textContent = `(${Math.round(com[0]*100)}%, ${Math.round(com[1]*100)}%)`;
+      const ws = five[4];
+      document.getElementById('ink-liubai-summary').innerHTML = ws >= 30 && ws <= 65
+        ? `<strong>Lưu Bạch đạt chuẩn (${ws}%):</strong> Khoảng Hư – Thực cân đối, luồng khí vận lưu thông tự nhiên.`
+        : ws > 65 ? `<strong>Bố cục Tối Giản (${ws}% Lưu Bạch):</strong> Rất giàu không gian thở kiểu Mã Viễn & Bát Đại Sơn Nhân.`
+        : `<strong>Bố cục Đậm Mực (${100 - ws}% Thực Mực):</strong> Khối tạo hình chắc khỏe kiểu Bắc Tống (Phạm Khoan).`;
+
+      drawInkAnalysisOverlays();
+      renderLocalInkCritique();
+    }
+
+    function drawInkAnalysisOverlays() {
+      const src = document.getElementById('ink-result-canvas'), dst = document.getElementById('ink-analysis-canvas');
+      const w = src.width, h = src.height;
+      dst.width = w; dst.height = h;
+      const ctx = dst.getContext('2d');
+      ctx.drawImage(src, 0, 0);
+
+      if (document.getElementById('ov-heatmap').checked) {
+        const img = ctx.getImageData(0, 0, w, h), d = img.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const lum = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
+          if (lum >= 205) { d[i] = d[i]*0.72 + 47*0.28; d[i+1] = d[i+1]*0.72 + 120*0.28; d[i+2] = d[i+2]*0.72 + 95*0.28; }
+          else if (lum < 85) { d[i] = Math.min(255, d[i] + 90); d[i+1] *= 0.7; d[i+2] *= 0.7; }
+        }
+        ctx.putImageData(img, 0, 0);
+      }
+      if (document.getElementById('ov-sanyuan').checked) {
+        ctx.save(); ctx.strokeStyle = 'rgba(47, 82, 65, 0.85)'; ctx.lineWidth = 1.5; ctx.setLineDash([7, 5]);
+        ctx.beginPath();
+        ctx.moveTo(0, h*0.33); ctx.lineTo(w, h*0.33); ctx.moveTo(0, h*0.66); ctx.lineTo(w, h*0.66);
+        ctx.moveTo(w*0.382, 0); ctx.lineTo(w*0.382, h); ctx.moveTo(w*0.618, 0); ctx.lineTo(w*0.618, h);
+        ctx.stroke(); ctx.setLineDash([]); ctx.font = '600 12px "Be Vietnam Pro", sans-serif';
+        [['CAO VIỄN', 20], ['THÂM VIỄN', h*0.33 + 20], ['BÌNH VIỄN', h*0.66 + 20]].forEach(([t, y]) => {
+          ctx.fillStyle = 'rgba(246,241,229,0.88)'; ctx.fillRect(10, y - 14, ctx.measureText(t).width + 12, 20);
+          ctx.fillStyle = '#213B2E'; ctx.fillText(t, 16, y);
+        });
+        ctx.restore();
+      }
+      if (document.getElementById('ov-qiflow').checked) {
+        const cx = state.inkStats.com[0] * w, cy = state.inkStats.com[1] * h;
+        ctx.save(); ctx.strokeStyle = 'rgba(168, 50, 38, 0.88)'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(w*0.16, h*0.88);
+        ctx.bezierCurveTo(w*0.72, h*0.72, cx - w*0.2, cy + 20, cx, cy);
+        ctx.bezierCurveTo(cx + w*0.18, cy - 30, w*0.28, h*0.22, w*0.74, h*0.12);
+        ctx.stroke();
+        ctx.fillStyle = '#A83226'; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = '#F6F1E5'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function renderLocalInkCritique(aiHtml = null) {
+      const ws = state.inkStats.fiveTones[4];
+      document.getElementById('ink-critique-body').innerHTML = aiHtml || `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-xuan border border-bronze/70"><div class="font-bold text-bamboo mb-1">1. Khí Vận Sinh Động</div><p class="leading-relaxed">Lưu Bạch đạt ${ws}%, giúp luồng khí mạch dẫn mắt qua trọng tâm (${Math.round(state.inkStats.com[0]*100)}%, ${Math.round(state.inkStats.com[1]*100)}%) hài hòa.</p></div>
+          <div class="p-4 rounded-xl bg-xuan border border-bronze/70"><div class="font-bold text-bamboo mb-1">2. Cốt Pháp Dụng Bút</div><p class="leading-relaxed">Phân tầng Ngũ Sắc Mặc (Tiêu–Nồng ${state.inkStats.fiveTones[0]+state.inkStats.fiveTones[1]}%, Đạm ${state.inkStats.fiveTones[3]}%) tạo xương cốt nét bút sắc nét theo chuẩn Giới Tử Viên.</p></div>
+          <div class="p-4 rounded-xl bg-xuan border border-bronze/70"><div class="font-bold text-bamboo mb-1">3. Kinh Doanh Vị Trí</div><p class="leading-relaxed">Tỷ lệ Trái/Phải (${state.inkStats.lr[0]}%/${state.inkStats.lr[1]}%) và Trên/Dưới (${state.inkStats.tb[0]}%/${state.inkStats.tb[1]}%) tạo thế bất đối xứng tự nhiên.</p></div>
+        </div>`;
+    }
+
+    async function runInkAICritique() {
+      document.getElementById('ink-critique-source').textContent = 'Đang gọi Gemini AI...';
+      try {
+        const c = document.getElementById('ink-result-canvas');
+        const txt = await callGeminiVision(
+          `Phân tích cú pháp bố cục bức tranh thủy mặc này bằng tiếng Việt theo 4 ý ngắn gọn: (1) Bố cục & Tam Viễn Pháp, (2) Lục Pháp Tạ Hách, (3) Đối chiếu Giới Tử Viên Họa Phổ, (4) Gợi ý cải thiện bút pháp.`,
+          c.toDataURL('image/png').split(',')[1]
+        );
+        document.getElementById('ink-critique-source').textContent = '✨ Luận giải bởi Gemini AI';
+        renderLocalInkCritique(`<div class="text-xs leading-relaxed p-4 rounded-xl bg-xuan border border-bamboo/25">${txt.replace(/\n/g, '<br/>')}</div>`);
+        showToast('Chuyên gia AI đã hoàn tất luận giải bố cục!', 'success');
+      } catch {
+        document.getElementById('ink-critique-source').textContent = 'Phân tích Cục bộ (Offline)';
+        renderLocalInkCritique();
+        showToast('Đang chạy Offline — Hiển thị luận giải Cục bộ.', 'info');
+      }
+    }
+
+    // =========================================================================
+    // 8. TAB 3: THƯ PHÁP VIỆT (6 PHONG HỌA GIA, 11 NÉT & NGUỒN VIỆT)
+    // =========================================================================
+    const VN_STYLES = [
+      { id: 'laotroc', name: 'Phong Lão Trọc', sub: 'Phóng khoáng, gân guốc', font: '"Sedgwick Ave", cursive', book: 'Tôi học thư pháp với Lão Trọc', secret: '<strong>Phong Lão Trọc:</strong> Nét bút phóng khoáng, gân guốc, biến hóa nét đá và giàu hiệu ứng Phi Bạch mạnh mẽ.' },
+      { id: 'vudanghoc', name: 'Phong Vũ Đăng Học', sub: 'Chuẩn mực, khúc chiết', font: '"Playfair Display", serif', book: 'Thư Pháp Việt — Vũ Đăng Học', secret: '<strong>Phong Vũ Đăng Học:</strong> Khởi–Hành–Thu chuẩn mực, khúc chiết, cân đối chương pháp chữ Quốc ngữ.' },
+      { id: 'hoanghiem', name: 'Phong Hoa Nghiêm', sub: 'Thanh thoát, mềm mại', font: '"Dancing Script", cursive', book: 'Nghệ thuật Thư Pháp Hoa Nghiêm', secret: '<strong>Phong Hoa Nghiêm:</strong> Thanh thoát, mềm mại, giàu nhạc tính và nhịp điệu thanh đậm duyên dáng.' },
+      { id: 'truvu', name: 'Phong Trụ Vũ', sub: 'Cổ điển, mộc mạc', font: '"Merriweather", serif', book: 'Thư Pháp Tiền Phong — Trụ Vũ', secret: '<strong>Phong Trụ Vũ:</strong> Cổ điển, mộc mạc, mang đậm dấu ấn tiền phong của thư pháp chữ Việt.' },
+      { id: 'thichnhathanh', name: 'Thiền Sư Thích Nhất Hạnh', sub: 'Viên mãn, an nhiên', font: '"Great Vibes", cursive', book: 'Thư Pháp Thiền Làng Mai', secret: '<strong>Thiền Sư Thích Nhất Hạnh:</strong> Viên mãn, an nhiên, nét tròn tỉnh thức hòa quyện trong từng hơi thở.' },
+      { id: 'truonghanminh', name: 'Phong Trương Hán Minh', sub: 'Thư họa nhất thể', font: '"Noto Serif", serif', book: 'Tranh Thủy Mặc & Thư Họa Trương Hán Minh', secret: '<strong>Phong Trương Hán Minh:</strong> Thư họa nhất thể, mạnh mẽ khí chất thủy mặc, dễ hòa quyện lên nền tranh.' }
+    ];
+
+    const CAL_PRESETS = ['Tâm', 'Nhẫn', 'An', 'Đức', 'Phúc', 'Tĩnh', 'Uống nước nhớ nguồn', 'Tĩnh tâm minh trí'];
+
+    function getActiveCalFont() {
+      if (state.customFontName) return `"${state.customFontName}", cursive`;
+      return (VN_STYLES.find(x => x.id === state.vnStyleId) || VN_STYLES[0]).font;
+    }
+
+    function initCalUI() {
+      document.getElementById('vn-style-buttons').innerHTML = VN_STYLES.map(s => `
+        <button onclick="selectVnStyle('${s.id}')" id="vn-st-${s.id}" class="vn-st-btn text-left p-2 rounded-xl border text-xs transition ${s.id === state.vnStyleId ? 'border-bamboo bg-bamboo/10 text-ink font-bold' : 'border-bronze bg-xuan hover:border-bamboo/50 text-ink'}">
+          <div class="truncate">${s.name}</div>
+          <div class="text-[10px] text-ink-muted font-normal truncate">${s.sub}</div>
+        </button>
+      `).join('');
+
+      document.getElementById('cal-presets-bar').innerHTML = CAL_PRESETS.map(p => `
+        <button onclick="document.getElementById('cal-text').value='${p}'; renderCalligraphyCanvas();" class="px-2.5 py-1 rounded-lg bg-xuan hover:bg-bamboo hover:text-xuan border border-bronze text-[11px] font-semibold transition">${p}</button>
+      `).join('');
+
+      selectVnStyle('laotroc', false);
+    }
+
+    function selectVnStyle(id, doRender = true) {
+      state.vnStyleId = id;
+      const st = VN_STYLES.find(x => x.id === id);
+      document.querySelectorAll('.vn-st-btn').forEach(b => {
+        const active = b.id === 'vn-st-' + id;
+        b.classList.toggle('border-bamboo', active); b.classList.toggle('bg-bamboo/10', active); b.classList.toggle('font-bold', active);
+        b.classList.toggle('border-bronze', !active); b.classList.toggle('bg-xuan', !active);
+      });
+      document.getElementById('vn-style-secret').innerHTML = st.secret;
+      document.getElementById('cal-active-style-badge').textContent = state.customFontName ? `Phông cá nhân: ${state.customFontName}` : st.name;
+      if (doRender) renderCalligraphyCanvas();
+    }
+
+    document.getElementById('custom-font-upload').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const buf = await file.arrayBuffer();
+        const fontName = 'CustomVNFont_' + Date.now();
+        const ff = new FontFace(fontName, buf);
+        await ff.load();
+        document.fonts.add(ff);
+        state.customFontName = fontName;
+        document.getElementById('custom-font-name').textContent = `Phông Windows: ${file.name}`;
+        document.getElementById('custom-font-badge').classList.remove('hidden');
+        document.getElementById('cal-active-style-badge').textContent = `Phông cá nhân: ${file.name}`;
+        renderCalligraphyCanvas();
+        showToast(`Đã nạp thành công phông "${file.name}"!`, 'success');
+      } catch {
+        showToast('Không thể đọc tệp phông chữ này (.ttf/.otf/.woff2).', 'error');
+      }
+    });
+
+    function clearCustomFont() {
+      state.customFontName = null;
+      document.getElementById('custom-font-badge').classList.add('hidden');
+      selectVnStyle(state.vnStyleId, true);
+    }
+
+    function sendInkToCalligraphy() {
+      document.getElementById('cal-layout').value = 'ink_merge';
+      switchMainTab('tab-3');
+      switchCalSubTab('cal-a');
+      renderCalligraphyCanvas();
+      showToast('Đã ghép Tranh Thủy Mặc làm nền Thư Pháp Việt!', 'success');
+    }
+
+    function renderCalligraphyCanvas() {
+      const c = document.getElementById('cal-canvas'), ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const layout = document.getElementById('cal-layout').value;
+      const paper = document.getElementById('cal-paper').value;
+      const font = getActiveCalFont();
+      const lines = (document.getElementById('cal-text').value.trim() || 'Tâm').split('\n');
+      const subText = document.getElementById('cal-subtext').value.trim();
+      const fontSize = parseInt(document.getElementById('sl-cal-size').value, 10);
+      const inkAlpha = parseInt(document.getElementById('sl-cal-ink').value, 10) / 100;
+      const showAnatomy = document.getElementById('cal-anatomy-toggle').checked || layout === 'soinet';
+
+      let isRed = false;
+      if (layout === 'ink_merge') {
+        ctx.drawImage(document.getElementById('ink-result-canvas'), 0, 0, w, h);
+        ctx.fillStyle = 'rgba(246, 241, 229, 0.25)'; ctx.fillRect(0, 0, w, h);
+      } else if (paper === 'giaydieu') {
+        isRed = true;
+        const g = ctx.createRadialGradient(w/2, h/2, 50, w/2, h/2, w*0.7);
+        g.addColorStop(0, '#B5261E'); g.addColorStop(1, '#7D1712');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      } else {
+        const pal = { xuan: ['#F8F5EE','#EAE4D7'], giaydo: ['#F3EBDC','#E4D7BE'], xuyenchi: ['#F1E3C2','#E1CC9E'] }[paper] || ['#F6F1E5','#EAE1CE'];
+        const g = ctx.createRadialGradient(w/2, h/2, 40, w/2, h/2, w*0.75);
+        g.addColorStop(0, pal[0]); g.addColorStop(1, pal[1]);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      }
+
+      if (showAnatomy) {
+        ctx.save(); ctx.strokeStyle = 'rgba(168, 50, 38, 0.24)'; ctx.lineWidth = 1.2; ctx.setLineDash([6, 4]);
+        ctx.strokeRect(80, 50, w - 160, h - 100);
+        ctx.beginPath();
+        ctx.moveTo(w/2, 50); ctx.lineTo(w/2, h - 50); ctx.moveTo(80, h/2); ctx.lineTo(w - 80, h/2);
+        ctx.moveTo(80, 50); ctx.lineTo(w - 80, h - 50); ctx.moveTo(w - 80, 50); ctx.lineTo(80, h - 50);
+        ctx.stroke(); ctx.restore();
+      }
+
+      ctx.save();
+      ctx.font = `700 ${fontSize}px ${font}`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = isRed ? `rgba(245, 212, 128, ${inkAlpha})` : `rgba(36, 29, 23, ${inkAlpha})`;
+      ctx.shadowColor = isRed ? 'rgba(0,0,0,0.25)' : 'rgba(36,29,23,0.16)'; ctx.shadowBlur = 4;
+
+      const posX = (parseInt(document.getElementById('sl-cal-x')?.value || 50, 10) / 100) * w;
+      const posY = (parseInt(document.getElementById('sl-cal-y')?.value || 46, 10) / 100) * h;
+      let cx = posX, cy = posY;
+      if (layout === 'cuondoc') {
+        const words = lines.join(' ').split(' ');
+        const step = Math.min(fontSize * 0.92, (h - 120) / Math.max(1, words.length));
+        words.forEach((wd, i) => ctx.fillText(wd, cx, 100 + i * step));
+      } else if (layout === 'daitu_chugiai' || layout === 'ink_merge') {
+        ctx.fillText(lines[0], cx, cy);
+        if (subText) {
+          ctx.font = `italic 600 24px "Noto Serif", serif`;
+          const subLines = subText.split('\n');
+          subLines.forEach((sl, idx) => ctx.fillText(sl, cx, cy + fontSize * 0.65 + idx * 34));
+        }
+      } else {
+        const lineH = fontSize * 1.2;
+        const startY = cy - ((lines.length - 1) * lineH) / 2;
+        lines.forEach((ln, i) => ctx.fillText(ln, cx, startY + i * lineH));
+      }
+      ctx.restore();
+
+      if (showAnatomy) {
+        const tw = Math.min(w - 200, fontSize * 1.8);
+        const y0 = layout === 'daitu_chugiai' ? h * 0.44 : h / 2;
+        ctx.save();
+        ctx.strokeStyle = '#2F5241'; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]);
+        ctx.strokeRect(cx - tw/2, y0 - fontSize*0.62, tw, fontSize*0.28);
+        ctx.setLineDash([]); ctx.fillStyle = '#2F5241'; ctx.font = '600 11px "Be Vietnam Pro", sans-serif';
+        ctx.fillText('Vùng Dấu Thanh Tiếng Việt', cx - tw/2 + 4, y0 - fontSize*0.66);
+        ctx.fillStyle = '#2E7D32'; ctx.beginPath(); ctx.arc(cx - tw/2, y0, 6, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = '#A83226'; ctx.beginPath(); ctx.arc(cx + tw/2, y0 + fontSize*0.08, 6, 0, Math.PI*2); ctx.fill();
+        ctx.restore();
+      }
+
+      if (document.getElementById('cal-seal-toggle').checked) {
+        drawTayNamSeal(ctx, w - 72, h - 72, 42);
+      }
+    }
+
+    // --- TẬP VIẾT BÚT LÔNG (SUB-TAB 3B) ---
+    const pracCanvas = document.getElementById('prac-canvas');
+    function setPracticeWetness(w) {
+      state.pracWetness = w;
+      ['kho', 'vua', 'uot'].forEach(k => {
+        const b = document.getElementById('wet-' + k);
+        b.classList.toggle('bg-bamboo', k === w); b.classList.toggle('text-xuan', k === w);
+        b.classList.toggle('bg-xuan-dark', k !== w); b.classList.toggle('text-ink', k !== w);
+      });
+    }
+
+    function renderPracticeCanvas() {
+      const ctx = pracCanvas.getContext('2d'), w = pracCanvas.width, h = pracCanvas.height;
+      ctx.fillStyle = '#F5EFE2'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(168, 50, 38, 0.20)'; ctx.lineWidth = 1.2; ctx.setLineDash([6, 4]);
+      ctx.strokeRect(60, 40, w - 120, h - 80);
+      ctx.beginPath();
+      ctx.moveTo(w/2, 40); ctx.lineTo(w/2, h - 40); ctx.moveTo(60, h/2); ctx.lineTo(w - 60, h/2);
+      ctx.moveTo(60, 40); ctx.lineTo(w - 60, h - 40); ctx.moveTo(w - 60, 40); ctx.lineTo(60, h - 40);
+      ctx.stroke(); ctx.setLineDash([]);
+
+      const lesson = document.getElementById('prac-lesson').value;
+      const map = { tam: 'Tâm', nhan: 'Nhẫn', an: 'An', duc: 'Đức', phuc: 'Phúc', tinh: 'Tĩnh' };
+      ctx.save(); ctx.fillStyle = 'rgba(47, 82, 65, 0.20)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      if (map[lesson]) {
+        ctx.font = `700 185px ${getActiveCalFont()}`; ctx.fillText(map[lesson], w/2, h/2);
+      } else if (lesson === 'user_text') {
+        const txt = (document.getElementById('cal-text').value.trim() || 'Tâm').split('\n')[0];
+        ctx.font = `700 145px ${getActiveCalFont()}`; ctx.fillText(txt, w/2, h/2);
+      }
+      ctx.restore();
+
+      state.pracStrokes.forEach(st => {
+        for (let i = 1; i < st.length; i++) drawPracSeg(ctx, st[i-1], st[i], st[i].w, st[i].a);
+      });
+    }
+
+    function getPracPt(e) {
+      const r = pracCanvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: (cx - r.left) * (pracCanvas.width / r.width), y: (cy - r.top) * (pracCanvas.height / r.height), t: performance.now() };
+    }
+    function drawPracSeg(ctx, p1, p2, w, a) {
+      ctx.save(); ctx.strokeStyle = `rgba(36, 29, 23, ${a})`; ctx.lineWidth = w; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke(); ctx.restore();
+    }
+    function pracStart(e) {
+      e.preventDefault(); state.pracDrawing = true; const pt = getPracPt(e); state.pracLastPt = pt;
+      state.pracCurStroke = [{ x: pt.x, y: pt.y, w: parseInt(document.getElementById('sl-brush-size').value, 10), a: 0.9 }];
+    }
+    function pracMove(e) {
+      if (!state.pracDrawing) return; e.preventDefault();
+      const pt = getPracPt(e), dist = Math.hypot(pt.x - state.pracLastPt.x, pt.y - state.pracLastPt.y);
+      const vel = dist / Math.max(1, pt.t - state.pracLastPt.t);
+      const base = parseInt(document.getElementById('sl-brush-size').value, 10);
+      const width = Math.max(3, Math.min(base * 1.25, base - vel * 10));
+      const alpha = state.pracWetness === 'kho' ? Math.max(0.25, 0.72 - vel*0.32) : state.pracWetness === 'uot' ? 0.95 : Math.max(0.45, 0.92 - vel*0.2);
+      state.pracCurStroke.push({ x: pt.x, y: pt.y, w: width, a: alpha });
+      drawPracSeg(pracCanvas.getContext('2d'), state.pracLastPt, pt, width, alpha);
+      state.pracLastPt = pt;
+    }
+    function pracEnd() {
+      if (!state.pracDrawing) return; state.pracDrawing = false;
+      if (state.pracCurStroke?.length > 1) state.pracStrokes.push(state.pracCurStroke);
+    }
+    pracCanvas.addEventListener('mousedown', pracStart); pracCanvas.addEventListener('mousemove', pracMove); window.addEventListener('mouseup', pracEnd);
+    pracCanvas.addEventListener('touchstart', pracStart, { passive: false }); pracCanvas.addEventListener('touchmove', pracMove, { passive: false }); window.addEventListener('touchend', pracEnd);
+
+    function undoPractice() { state.pracStrokes.pop(); renderPracticeCanvas(); }
+    function clearPractice() { state.pracStrokes = []; renderPracticeCanvas(); }
+
+    function startVnStrokeAnim(type) { state.vnAnimType = type; replayVnStrokeAnim(); }
+    function replayVnStrokeAnim() {
+      cancelAnimationFrame(state.vnAnimFrame);
+      const c = document.getElementById('vn-anim-canvas'), ctx = c.getContext('2d');
+      let p = 0;
+      const desc = {
+        ngang: 'Nét Ngang: Nghịch phong Khởi bút → Án nhẹ kéo ngang → Hồi phong Thu bút.',
+        so: 'Nét Sổ: Đặt bút dứt khoát → Kéo thẳng Trung phong giữ lực → Vuốt nhọn hoặc hồi bút.',
+        phay: 'Nét Phẩy: Án bút ở đỉnh → Đề bút kéo cong nhanh tạo đuôi thanh thoát.',
+        dauthanh: '5 Dấu Thanh Việt: Sắc – Huyền – Hỏi – Ngã – Nặng đặt gọn như nhãn tự.'
+      }[state.vnAnimType];
+      document.getElementById('vn-anim-desc').textContent = desc;
+      function step() {
+        p = Math.min(1, p + 0.025);
+        ctx.fillStyle = '#F5EFE2'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.save(); ctx.strokeStyle = '#241D17'; ctx.fillStyle = '#241D17'; ctx.lineCap = 'round'; ctx.lineWidth = 11;
+        if (state.vnAnimType === 'ngang') { ctx.beginPath(); ctx.moveTo(45, 70); ctx.lineTo(45 + 290 * p, 70); ctx.stroke(); }
+        else if (state.vnAnimType === 'so') { ctx.beginPath(); ctx.moveTo(190, 18); ctx.lineTo(190, 18 + 104 * p); ctx.stroke(); }
+        else if (state.vnAnimType === 'phay') { ctx.beginPath(); ctx.moveTo(240, 22); ctx.quadraticCurveTo(180, 70, 240 - 150 * p, 22 + 96 * p); ctx.stroke(); }
+        else { ctx.font = '700 42px "Dancing Script", cursive'; ctx.textAlign = 'center'; ctx.fillText('á  à  ả  ã  ạ'.slice(0, Math.ceil(p * 13)), 190, 82); }
+        ctx.restore();
+        if (p < 1) state.vnAnimFrame = requestAnimationFrame(step);
+      }
+      step();
+    }
+
+    function computeCalMetrics(aiHtml = null) {
+      const c = document.getElementById('cal-canvas'), w = c.width, h = c.height;
+      const d = c.getContext('2d').getImageData(0, 0, w, h).data;
+      let inkPx = 0, darkPx = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+        if (lum < 175) { inkPx++; if (lum < 75) darkPx++; }
+      }
+      const ws = 100 - Math.round((inkPx / (w*h)) * 100);
+      const contrast = darkPx / Math.max(1, inkPx) > 0.45 ? 'Đậm rõ (Mạnh)' : 'Mềm mại (Thanh)';
+      document.getElementById('cal-stat-ws').textContent = ws + '%';
+      document.getElementById('cal-stat-contrast').textContent = contrast;
+      document.getElementById('cal-critique-body').innerHTML = aiHtml || `
+        <p><strong class="text-bamboo">1. Chương Pháp (Hư – Thực):</strong> Tỷ lệ Lưu Bạch đạt <strong>${ws}%</strong>, tạo không gian thoáng đãng quanh chữ.</p>
+        <p><strong class="text-bamboo">2. Dấu Thanh Tiếng Việt:</strong> Xử lý gọn gàng các dấu sắc/huyền/hỏi/ngã/nặng giúp trọng tâm chữ không bị lệch.</p>
+        <p><strong class="text-bamboo">3. Nhịp Thanh – Đậm:</strong> Tương phản nét ở mức <strong>${contrast}</strong>.</p>`;
+    }
+
+    async function runCalAICritique() {
+      try {
+        const c = document.getElementById('cal-canvas');
+        const txt = await callGeminiVision(
+          'Nhận xét bố cục và đường nét bức thư pháp tiếng Việt này theo 3 ý ngắn gọn: (1) Chương pháp & Lưu bạch, (2) Kết thể & Dấu thanh tiếng Việt, (3) Đề xuất luyện nét.',
+          c.toDataURL('image/png').split(',')[1]
+        );
+        computeCalMetrics(`<div class="leading-relaxed">${txt.replace(/\n/g, '<br/>')}</div>`);
+        showToast('Chuyên gia AI đã hoàn tất nhận xét Thư Pháp Việt!', 'success');
+      } catch {
+        computeCalMetrics();
+        showToast('Đang chạy Offline — Hiển thị phân tích Cục bộ.', 'info');
+      }
+    }
+
+    // =========================================================================
+    // 9. TAB 4: 8 HOẠT HỌA BÚT PHÁP GIỚI TỬ VIÊN & 12 DANH HỌA KINH ĐIỂN
+    // =========================================================================
+    const GTV_DEMOS = [
+      { id: 'phuphach', name: '1. Phủ Phách Thuân', guide: '<strong>Nét rìu bổ vách núi (Lý Đường):</strong> Nghiêng bút 45° (Trắc phong), mực khô đậm, quét dứt khoát từ trên xuống tạo vách đá sắc cạnh.' },
+      { id: 'phima', name: '2. Phi Ma Thuân', guide: '<strong>Nét sợi đay xổ núi mềm (Đổng Nguyên):</strong> Dựng thẳng bút (Trung phong), mực trung đạm, kéo các nét dài mềm song song ôm theo sườn núi.' },
+      { id: 'diemdail', name: '3. Điểm Đài & Phi Bạch', guide: '<strong>Chấm rêu & Nét cọ khô:</strong> Dùng đầu bút nhấn chấm tạo rêu đá (Điểm Đài) kết hợp kéo nhanh cọ khô tạo vệt trắng Phi Bạch.' },
+      { id: 'latruc', name: '4. Bút Pháp Vẽ Trúc', guide: '<strong>Phân Tự & Giới Tự (Trịnh Bản Kiều):</strong> Nhấn đầu (Án), kéo nhanh vuốt nhọn đuôi (Đề) tạo nhóm lá trúc thanh thoát.' },
+      { id: 'thaotrung', name: '5. Công Bút Thảo Trùng', guide: '<strong>Vẽ côn trùng (Tề Bạch Thạch):</strong> Dùng bút lông sói đầu nhọn (Tiêm bút) đi nét mảnh sắc nét vẽ râu bọ ngựa, cánh chuồn chuồn.' },
+      { id: 'tikhau_ho', name: '6. Tả Ý Vằn Hổ & Lông Thú', guide: '<strong>Vẽ Hổ, Trâu, Dê (Lý Khả Nhiễm / Trương Thiện Tử):</strong> Bút lực mạnh tả sống lưng, dùng nét khô Ti Khâu phác vằn hổ uy dũng.' },
+      { id: 'canh_ung', name: '7. Bút Pháp Cánh Đại Bàng', guide: '<strong>Lông cánh hùng ưng (Phan Thiên Thọ / Từ Bi Hồng):</strong> Nghiêng ngòi bút (Trắc phong) kéo dứt khoát từng lớp lông vũ xếp chồng.' },
+      { id: 'tom_ca', name: '8. Tả Ý Tôm & Cá Thủy Mặc', guide: '<strong>Mực ướt Ngũ Sắc (Tề Bạch Thạch / Bát Đại Sơn Nhân):</strong> Điều tiết lượng nước trên bút để thân tôm/cá trong suốt trên giấy Tuyên.' }
+    ];
+
+    function startGtvDemo(id) {
+      state.gtvDemoId = id;
+      const d = GTV_DEMOS.find(x => x.id === id);
+      document.querySelectorAll('.gtv-demo-btn').forEach(b => {
+        b.classList.toggle('bg-bamboo', b.dataset.did === id);
+        b.classList.toggle('text-xuan', b.dataset.did === id);
+        b.classList.toggle('bg-xuan-dark', b.dataset.did !== id);
+        b.classList.toggle('text-ink', b.dataset.did !== id);
+      });
+      document.getElementById('gtv-demo-guide').innerHTML = `<h4 class="font-serif text-base font-bold text-ink">${d.name}</h4><p>${d.guide}</p>`;
+      replayGtvDemo();
+    }
+
+    function replayGtvDemo() {
+      cancelAnimationFrame(state.gtvAnimFrame);
+      const c = document.getElementById('gtv-demo-canvas'), ctx = c.getContext('2d');
+      let p = 0;
+      function frame() {
+        p = Math.min(1, p + 0.02);
+        ctx.fillStyle = '#F5EFE2'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.save(); ctx.lineCap = 'round';
+        const id = state.gtvDemoId;
+        if (id === 'phuphach') {
+          ctx.strokeStyle = '#241D17';
+          for (let i = 0; i < Math.floor(p * 9); i++) {
+            ctx.lineWidth = 22 - i; ctx.globalAlpha = 0.78;
+            ctx.beginPath(); ctx.moveTo(110 + i*48, 65 + i*10); ctx.lineTo(185 + i*44, 285); ctx.stroke();
+          }
+        } else if (id === 'phima') {
+          ctx.strokeStyle = '#33312E'; ctx.lineWidth = 4;
+          for (let i = 0; i < Math.floor(p * 14); i++) {
+            ctx.beginPath(); ctx.moveTo(130 + i*26, 65); ctx.quadraticCurveTo(175 + i*24, 185, 115 + i*28, 300); ctx.stroke();
+          }
+        } else if (id === 'diemdail') {
+          ctx.strokeStyle = '#241D17'; ctx.lineWidth = 14; ctx.setLineDash([12, 8]);
+          ctx.beginPath(); ctx.moveTo(90, 220); ctx.quadraticCurveTo(320, 120, 90 + 440*p, 210); ctx.stroke();
+          ctx.setLineDash([]); ctx.fillStyle = '#1C1917';
+          for (let i = 0; i < Math.floor(p * 12); i++) {
+            ctx.beginPath(); ctx.arc(130 + i*34, 155 + Math.sin(i)*26, 6, 0, Math.PI*2); ctx.fill();
+          }
+        } else if (id === 'latruc') {
+          ctx.fillStyle = '#1C1917';
+          [[320,100,0.45],[320,100,1.1],[320,100,2.3],[320,100,1.65],[320,100,2.7]].slice(0, Math.ceil(p*5)).forEach(([x,y,a])=>{
+            ctx.save(); ctx.translate(x,y); ctx.rotate(a); ctx.beginPath(); ctx.ellipse(75,0,75,11,0,0,Math.PI*2); ctx.fill(); ctx.restore();
+          });
+        } else if (id === 'thaotrung') {
+          ctx.strokeStyle = '#1C1917'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.ellipse(300, 190, 48, 18, -0.2, 0, Math.PI*2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(345, 180); ctx.quadraticCurveTo(420, 110, 345 + 180*p, 125); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(280, 200); ctx.lineTo(240, 140); ctx.lineTo(210, 245); ctx.stroke();
+        } else if (id === 'tikhau_ho') {
+          ctx.strokeStyle = '#C98434'; ctx.lineWidth = 36; ctx.globalAlpha = 0.5;
+          ctx.beginPath(); ctx.moveTo(120, 220); ctx.quadraticCurveTo(320, 140, 120 + 400*p, 210); ctx.stroke();
+          ctx.globalAlpha = 1; ctx.strokeStyle = '#1C1917'; ctx.lineWidth = 8;
+          for (let i = 0; i < Math.floor(p * 7); i++) {
+            ctx.beginPath(); ctx.moveTo(170 + i*48, 155); ctx.quadraticCurveTo(182 + i*48, 195, 162 + i*48, 245); ctx.stroke();
+          }
+        } else if (id === 'canh_ung') {
+          ctx.fillStyle = '#22211F';
+          for (let i = 0; i < Math.floor(p * 8); i++) {
+            ctx.save(); ctx.translate(150 + i*44, 140 + i*10); ctx.rotate(0.35);
+            ctx.beginPath(); ctx.ellipse(0, 40, 16, 65, 0, 0, Math.PI*2); ctx.fill(); ctx.restore();
+          }
+        } else if (id === 'tom_ca') {
+          const cols = ['#141311', '#383633', '#68645E', '#9E988E', '#CFC8BA'];
+          cols.slice(0, Math.ceil(p * 5)).forEach((col, i) => {
+            ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(140 + i*92, 180, 38, 18, -0.2, 0, Math.PI*2); ctx.fill();
+          });
+        }
+        ctx.restore();
+        if (p < 1) state.gtvAnimFrame = requestAnimationFrame(frame);
+      }
+      frame();
+    }
+
+    const MASTERS_12 = [
+      { name: 'Phạm Khoan', era: 'Bắc Tống', cat: 'sonthuy', work: 'Khê Sơn Hành Lữ Đồ', brush: 'Vũ Điểm Thuân, bố cục Cao Viễn uy nghi.', museum: 'https://theme.npm.edu.tw/opendata/', doc: 'https://www.comuseum.com/painting/masters/fan-kuan/', video: 'https://www.youtube.com/results?search_query=Fan+Kuan+Travelers+Among+Mountains+and+Streams' },
+      { name: 'Quách Hy', era: 'Bắc Tống', cat: 'sonthuy', work: 'Tảo Xuân Đồ', brush: 'Vân Đầu Thuân & đặt nền móng Tam Viễn Pháp.', museum: 'https://theme.npm.edu.tw/opendata/', doc: 'https://www.comuseum.com/painting/masters/guo-xi/', video: 'https://www.youtube.com/results?search_query=Guo+Xi+Early+Spring+Chinese+painting' },
+      { name: 'Mã Viễn', era: 'Nam Tống', cat: 'sonthuy', work: 'Hàn Giang Độc Điếu Đồ', brush: 'Đại Phủ Phách & bố cục Nhất Giác lưu bạch.', museum: 'https://www.metmuseum.org/essays/landscape-painting-in-chinese-art', doc: 'https://www.comuseum.com/painting/masters/ma-yuan/', video: 'https://www.youtube.com/results?search_query=Ma+Yuan+Southern+Song+ink+painting' },
+      { name: 'Hoàng Công Vọng', era: 'Nhà Nguyên', cat: 'sonthuy', work: 'Phú Xuân Sơn Cư Đồ', brush: 'Phi Ma Thuân trường quyển Bình Viễn.', museum: 'https://www.comuseum.com/painting/masters/huang-gongwang/', doc: 'https://www.metmuseum.org/essays/chinese-painting', video: 'https://www.youtube.com/results?search_query=Huang+Gongwang+Fuchun+Mountains+brushwork' },
+      { name: 'Trịnh Bản Kiều', era: 'Nhà Thanh', cat: 'hoadieu', work: 'Mặc Trúc Đồ', brush: 'Phân Tự & Giới Tự lá trúc, thư họa nhất thể.', museum: 'https://www.metmuseum.org/art/collection/search/63201', doc: 'https://www.comuseum.com/painting/masters/zheng-xie/', video: 'https://www.youtube.com/results?search_query=Zheng+Banqiao+bamboo+ink+painting+tutorial' },
+      { name: 'Bát Đại Sơn Nhân (Chu Đáp)', era: 'Nhà Thanh', cat: 'hoadieu', work: 'Hà Hoa & Ngư Lạc Đồ', brush: 'Tả Ý cực giản, bố cục hiểm & Lưu Bạch sâu.', museum: 'https://www.metmuseum.org/art/collection/search?q=Bada+Shanren', doc: 'https://www.comuseum.com/painting/masters/bada-shanren/', video: 'https://www.youtube.com/results?search_query=Bada+Shanren+ink+wash+painting' },
+      { name: 'Tề Bạch Thạch', era: 'Cận đại', cat: 'hoadieu', work: 'Mặc Hà Đồ & Thảo Trùng', brush: 'Đỉnh cao Ngũ Sắc Mặc tả Tôm & Công Bút Thảo Trùng.', museum: 'https://www.comuseum.com/painting/masters/qi-baishi/', doc: 'https://www.metmuseum.org/art/collection/search?q=Qi+Baishi', video: 'https://www.youtube.com/results?search_query=Qi+Baishi+shrimp+insects+brushwork+tutorial' },
+      { name: 'Từ Bi Hồng', era: 'Hiện đại', cat: 'camthu', work: 'Bát Tuấn Đồ & Hùng Ưng', brush: 'Bút lực mạnh mẽ kết hợp giải phẫu tả Ngựa & Đại Bàng.', museum: 'https://www.comuseum.com/painting/masters/xu-beihong/', doc: 'https://commons.wikimedia.org/wiki/Category:Xu_Beihong', video: 'https://www.youtube.com/results?search_query=Xu+Beihong+horse+eagle+ink+painting' },
+      { name: 'Lý Khả Nhiễm', era: 'Hiện đại', cat: 'camthu', work: 'Mục Ngưu Đồ', brush: 'Đại Bút Bát Mặc tả Trâu nước và núi non trầm hùng.', museum: 'https://commons.wikimedia.org/wiki/Category:Water_buffalo_in_Chinese_art', doc: 'https://www.comuseum.com/painting/masters/li-keran/', video: 'https://www.youtube.com/results?search_query=Li+Keran+water+buffalo+ink+painting' },
+      { name: 'Phan Thiên Thọ', era: 'Hiện đại', cat: 'camthu', work: 'Tùng Ưng Đồ', brush: 'Chỉ Họa & Trắc Phong vuông vức tả Đại Bàng.', museum: 'https://www.metmuseum.org/art/collection/search?q=eagle+chinese+ink+painting', doc: 'https://commons.wikimedia.org/wiki/Category:Pan_Tianshou', video: 'https://www.youtube.com/results?search_query=Pan+Tianshou+eagle+ink+painting' },
+      { name: 'Trương Đại Thiên', era: 'Hiện đại', cat: 'sonthuy', work: 'Bát Mặc Sơn Thủy & Liên Hoa', brush: 'Bát Mặc Bát Thải phóng khoáng hiện đại.', museum: 'https://www.metmuseum.org/art/collection/search?q=Zhang+Daqian', doc: 'https://www.comuseum.com/painting/masters/zhang-daqian/', video: 'https://www.youtube.com/results?search_query=Zhang+Daqian+splashed+ink+painting' },
+      { name: 'Trương Hán Minh', era: 'Việt Nam', cat: 'vietnam', work: 'Sơn Thủy & Hoa Điểu Thủy Mặc', brush: 'Bậc thầy Thủy Mặc & Thư Họa Việt Nam giàu khí vận.', museum: 'https://vnfam.vn/', doc: 'https://vi.wikipedia.org/wiki/Tr%C6%B0%C6%A1ng_H%C3%A1n_Minh', video: 'https://www.youtube.com/results?search_query=h%E1%BB%8Da+s%C4%A9+Tr%C6%B0%C6%A1ng+H%C3%A1n+Minh+tranh+th%E1%BB%A7y+m%E1%BA%B7c' }
+    ];
+
+    function filterMasters(cat) {
+      state.masterFilter = cat;
+      document.querySelectorAll('.mcat-btn').forEach(b => {
+        b.classList.toggle('bg-bamboo', b.dataset.mcat === cat);
+        b.classList.toggle('text-xuan', b.dataset.mcat === cat);
+        b.classList.toggle('bg-xuan-dark', b.dataset.mcat !== cat);
+        b.classList.toggle('text-ink', b.dataset.mcat !== cat);
+      });
+      renderMastersGrid();
+    }
+
+    function renderMastersGrid() {
+      const list = MASTERS_12.filter(m => state.masterFilter === 'all' || m.cat === state.masterFilter);
+      document.getElementById('masters-grid').innerHTML = list.map(m => `
+        <div class="bg-xuan-card border border-ink-brown/20 rounded-2xl p-4 shadow-xs flex flex-col justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-semibold text-bamboo">${m.era}</span>
+            <h4 class="font-serif font-bold text-base text-ink">${m.name}</h4>
+            <p class="text-xs text-gold font-semibold mt-0.5">Tác phẩm: ${m.work}</p>
+            <p class="text-xs text-ink-muted mt-1 leading-relaxed">${m.brush}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-bronze/60 text-[11px]">
+            <a href="${m.museum}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-bamboo text-xuan font-semibold hover:bg-bamboo-dark">Tranh Gốc ↗</a>
+            <a href="${m.doc}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-bronze bg-xuan text-ink font-semibold hover:bg-xuan-dark">Tài Liệu ↗</a>
+            <a href="${m.video}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-seal/30 bg-seal/10 text-seal font-semibold hover:bg-seal hover:text-xuan">Video Học ↗</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderStaticData() {
+      // 11 Bút Pháp Cơ Bản Chữ Việt (Tab 3C)
+      const strokes11 = [
+        ['1. Nét Sổ', 'Kéo thẳng Trung phong, giữ lực đều'],
+        ['2. Nét Ngang', 'Nghịch phong khởi, hồi phong thu'],
+        ['3. Nét Phẩy', 'Án đầu, đề nhanh vuốt cong trái'],
+        ['4. Nét Mác', 'Kéo nghiêng phải, nhấn chân rồi vuốt'],
+        ['5. Nét Móc', 'Dừng bút ở đáy, bật nhẹ lên trên'],
+        ['6. Nét Chấm', 'Nhấn gọn như giọt nước rơi'],
+        ['7. Nét Cong Trái', 'Uốn mềm theo cung chữ C, O'],
+        ['8. Nét Cong Phải', 'Cân đối vòng cung, không gãy góc'],
+        ['9. Nét Khuyết Trên', 'Tạo vòng thanh thoát cho b, h, k, l'],
+        ['10. Nét Khuyết Dưới', 'Vững chãi cho g, y, p'],
+        ['11. Dấu Thanh Việt', 'Sắc, huyền, hỏi, ngã, nặng đặt cân tâm']
+      ];
+      document.getElementById('vn-11-strokes-grid').innerHTML = strokes11.map(([n, d]) => `
+        <div class="p-2.5 rounded-xl bg-xuan border border-bronze/70"><div class="font-bold text-bamboo">${n}</div><div class="text-[11px] text-ink-muted mt-0.5">${d}</div></div>
+      `).join('');
+
+      // 6 Danh Gia Thư Pháp Việt (Tab 3C)
+      document.getElementById('vn-masters-grid').innerHTML = VN_STYLES.map(s => `
+        <div class="bg-xuan-card border border-ink-brown/20 rounded-2xl p-4 shadow-xs space-y-1.5">
+          <div class="text-[11px] font-semibold text-seal">${s.sub}</div>
+          <h4 class="font-serif font-bold text-sm text-ink">${s.name}</h4>
+          <p class="text-[11px] font-semibold text-gold">Tài liệu tiêu biểu: ${s.book}</p>
+          <p class="text-xs text-ink-muted leading-relaxed">${s.secret}</p>
+        </div>
+      `).join('');
+
+      // Nguồn Học & Video Thư Pháp Tiếng Việt Tin Cậy (Tab 3C)
+      const vnLinks = [
+        { name: 'Thư Pháp Thiền Làng Mai (Thích Nhất Hạnh)', desc: 'Triết lý Thiền Bút & thư pháp chánh niệm', url: 'https://plumvillage.org/about/thich-nhat-hanh/calligraphy' },
+        { name: 'Danh Họa Thủy Mặc Trương Hán Minh', desc: 'Tiểu sử & sự nghiệp thư họa Việt Nam (Wikipedia)', url: 'https://vi.wikipedia.org/wiki/Tr%C6%B0%C6%A1ng_H%C3%A1n_Minh' },
+        { name: 'Tổng Hợp Nét Cơ Bản Thư Pháp Chữ Việt', desc: 'Hướng dẫn chi tiết 11 nét cơ bản & bảng chữ cái', url: 'https://www.thuphapchuviet.com/tong-hop-net-co-ban-bang-chu-cai-thu-phap-viet-dep' },
+        { name: 'Video Hướng Dẫn Cầm Bút & Viết Thư Pháp Việt', desc: 'Bài giảng thực hành cơ bản trên YouTube', url: 'https://www.youtube.com/watch?v=TC2y-7dUgWQ' },
+        { name: 'Bảo Tàng Mỹ Thuật Việt Nam (VNFAM)', desc: 'Bộ sưu tập Thư Họa & Mỹ thuật truyền thống', url: 'https://vnfam.vn/' },
+        { name: 'Chuỗi Video Học Thư Pháp Lão Trọc & Vũ Đăng Học', desc: 'Tổng hợp bài giảng đường nét, bố cục & dấu thanh', url: 'https://www.youtube.com/results?search_query=h%E1%BB%8Dc+th%C6%B0+ph%C3%A1p+vi%E1%BB%87t+c%C6%A1+b%E1%BA%A3n+11+n%C3%A9t+b%E1%BB%91+c%E1%BB%A5c' }
+      ];
+      document.getElementById('vn-trusted-links').innerHTML = vnLinks.map(l => `
+        <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-xuan border border-bronze/70 hover:border-bamboo transition flex flex-col justify-between gap-1">
+          <div class="font-bold text-ink">${l.name} ↗</div>
+          <div class="text-[11px] text-ink-muted">${l.desc}</div>
+        </a>
+      `).join('');
+
+      // Hoạt họa 8 nút (Tab 4)
+      document.getElementById('gtv-demo-buttons').innerHTML = GTV_DEMOS.map(d => `
+        <button onclick="startGtvDemo('${d.id}')" data-did="${d.id}" class="gtv-demo-btn px-3 py-1.5 rounded-xl bg-xuan-dark text-ink text-xs font-semibold transition">${d.name}</button>
+      `).join('');
+
+      // Tủ sách & Kho Video Tin Cậy (Tab 4)
+      const books = [
+        { title: 'Giới Tử Viên Họa Phổ (Bản gốc 1679 — The Met)', author: 'Vương Khái (Nhà Thanh)', desc: 'Bản scan mộc bản gốc 1679 tại Bảo tàng The Met — kinh điển về Sơn Thủy, Tứ Quân Tử, Thảo Trùng.', url: 'https://www.metmuseum.org/art/collection/search/63207' },
+        { title: 'Landscape Painting in Chinese Art (Tiểu luận The Met)', author: 'The Metropolitan Museum of Art', desc: 'Chuyên khảo học thuật về sự phát triển của tranh Sơn Thủy & Tam Viễn Pháp.', url: 'https://www.metmuseum.org/essays/landscape-painting-in-chinese-art' },
+        { title: 'Chinese Painting — Heilbrunn Timeline', author: 'The Metropolitan Museum of Art', desc: 'Tổng quan Lục Pháp Tạ Hách, chất liệu giấy Tuyên và bút pháp cổ điển.', url: 'https://www.metmuseum.org/essays/chinese-painting' },
+        { title: 'China Online Museum — Landscape & Masters', author: 'China Online Museum', desc: 'Kho tư liệu học thuật trực quan về các danh họa Tống – Nguyên – Minh – Thanh.', url: 'https://www.comuseum.com/painting/landscape-painting/' },
+        { title: 'National Palace Museum Open Data (CC0)', author: 'Bảo tàng Cố Cung Đài Bắc', desc: 'Kho quốc bảo tranh thủy mặc độ phân giải cao tải miễn phí hợp pháp.', url: 'https://theme.npm.edu.tw/opendata/' },
+        { title: 'Smithsonian National Museum of Asian Art', author: 'Smithsonian Institution', desc: 'Bộ sưu tập Freer & Sackler về hội họa và thư pháp Á Đông.', url: 'https://asia.si.edu/explore-art-culture/collections/' }
+      ];
+      document.getElementById('classic-books-grid').innerHTML = books.map(b => `
+        <div class="bg-xuan-card border border-ink-brown/20 rounded-2xl p-4 shadow-xs flex flex-col justify-between gap-2.5">
+          <div>
+            <div class="text-[11px] font-semibold text-gold">${b.author}</div>
+            <h4 class="font-serif font-bold text-sm text-ink mt-0.5">${b.title}</h4>
+            <p class="text-xs text-ink-muted mt-1 leading-relaxed">${b.desc}</p>
+          </div>
+          <a href="${b.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-bamboo hover:underline">Mở tài liệu tin cậy ↗</a>
+        </div>
+      `).join('');
+
+      renderMastersGrid();
+      renderPoemsGrid();
+    }
+
+    // =========================================================================
+    // 10. KHO 24 THƠ PHÚ NỔI TIẾNG TIẾNG VIỆT & TỰ ĐỀ XUẤT THÔNG MINH
+    // =========================================================================
+    const VN_POEMS = [
+      // 1. Sơn Thủy & Thiên Nhiên
+      { cat: 'sonthuy', subjs: ['son_thuy', 'nhan_vat'], daitu: 'NHÀN', text: 'Một mai, một cuốc, một cần câu,\nThơ thẩn dầu ai vui thú nào.', author: 'Nguyễn Bỉnh Khiêm — Nhàn', url: 'https://www.thivien.net/Nguy%E1%BB%85n-B%E1%BB%89nh-Khi%C3%AAm/Nh%C3%A0n/poem-fX9k3y7n1z6V1g-v9b9c8A' },
+      { cat: 'sonthuy', subjs: ['son_thuy'], daitu: 'THANH', text: 'Côn Sơn suối chảy rì rầm,\nTa nghe như tiếng đàn cầm bên tai.', author: 'Nguyễn Trãi — Côn Sơn ca', url: 'https://vi.wikisource.org/wiki/C%C3%B4n_S%C6%A1n_ca' },
+      { cat: 'sonthuy', subjs: ['son_thuy', 'nhan_vat'], daitu: 'THU', text: 'Ao thu lạnh lẽo nước trong veo,\nMột chiếc thuyền câu bé tẻo teo.', author: 'Nguyễn Khuyến — Thu điếu', url: 'https://www.thivien.net/Nguy%E1%BB%85n-Khuy%E1%BA%BFn/Thu-%C4%91i%E1%BA%BFu/poem-2h8q_8K0w3p0l0' },
+      { cat: 'sonthuy', subjs: ['son_thuy'], daitu: 'HOÀI', text: 'Bước tới Đèo Ngang, bóng xế tà,\nCỏ cây chen đá, lá chen hoa.', author: 'Bà Huyện Thanh Quan — Qua Đèo Ngang', url: 'https://vi.wikisource.org/wiki/Qua_%C4%90%C3%A8o_Ngang' },
+      // 2. Tứ Quân Tử & Hoa Sen
+      { cat: 'tuquantu', subjs: ['tu_quan_tu'], daitu: 'XUÂN', text: 'Chớ bảo xuân tàn hoa rụng hết,\nĐêm qua sân trước một cành mai.', author: 'Thiền sư Mãn Giác — Cáo tật thị chúng', url: 'https://vi.wikisource.org/wiki/C%C3%A1o_t%E1%BA%ADt_th%E1%BB%8B_ch%C3%BAng' },
+      { cat: 'tuquantu', subjs: ['tu_quan_tu', 'hac_chim'], daitu: 'TIẾT', text: 'Thu đến cây nào chẳng lạ lùng,\nMột mình lạt thuở ba đông.', author: 'Nguyễn Trãi — Tùng (Quốc âm thi tập)', url: 'https://www.thivien.net/Nguy%E1%BB%85n-Tr%C3%A3i/T%C3%B9ng/poem-8j5n3m2k1' },
+      { cat: 'tuquantu', subjs: ['hoa_sen', 'con_trung'], daitu: 'SEN', text: 'Gần bùn mà chẳng hôi tanh mùi bùn.', author: 'Ca dao Việt Nam — Trong đầm gì đẹp bằng sen', url: 'https://vi.wikisource.org/wiki/Ca_dao_Vi%E1%BB%87t_Nam' },
+      { cat: 'tuquantu', subjs: ['tu_quan_tu'], daitu: 'TRỰC', text: 'Hoa thường hay héo, cỏ thường tươi,\nTrúc mọc hiên ngang giữa đất trời.', author: 'Cổ thi Việt Nam về Trúc', url: 'https://www.thivien.net/' },
+      // 3. Chí Khí, Cầm Thú & Tráng Sĩ
+      { cat: 'chikhi', subjs: ['ho', 'dai_bang'], daitu: 'HÙNG', text: 'Ta bước chân lên, dõng dạc, đường hoàng,\nLượn tấm thân như sóng cuộn nhịp nhàng.', author: 'Thế Lữ — Nhớ rừng (trích)', url: 'https://www.thivien.net/Th%E1%BA%BF-L%E1%BB%AF/Nh%E1%BB%9B-r%E1%BB%ABng/poem-7a6b5c4d' },
+      { cat: 'chikhi', subjs: ['dai_bang', 'ho'], daitu: 'CHÍ', text: 'Làm trai đứng ở trong trời đất,\nPhải có danh gì với núi sông.', author: 'Nguyễn Công Trứ — Đi thi tự vịnh', url: 'https://vi.wikisource.org/wiki/%C4%90i_thi_t%E1%BB%B1_v%E1%BB%8Bnh' },
+      { cat: 'chikhi', subjs: ['ho', 'dai_bang'], daitu: 'TRÁNG', text: 'Múa giáo non sông trải mấy thu,\nBa quân khí mạnh nuốt trôi trâu.', author: 'Phạm Ngũ Lão — Thuật hoài', url: 'https://vi.wikisource.org/wiki/Thu%E1%BA%ADt_ho%C3%A0i' },
+      { cat: 'chikhi', subjs: ['son_thuy', 'dai_bang'], daitu: 'NAM', text: 'Sông núi nước Nam vua Nam ở,\nRành rành định phận tại sách trời.', author: 'Lý Thường Kiệt — Nam quốc sơn hà', url: 'https://vi.wikisource.org/wiki/Nam_qu%E1%BB%91c_s%C6%A1n_h%C3%A0' },
+      // 4. Thiền Đạo, Tâm An & Nhân Sinh
+      { cat: 'thien', subjs: ['nhan_vat', 'hac_chim', 'son_thuy'], daitu: 'TÂM', text: 'Ở đời vui đạo hãy tùy duyên,\nĐói đến thì ăn, mệt ngủ liền.', author: 'Trần Nhân Tông — Cư trần lạc đạo phú', url: 'https://vi.wikisource.org/wiki/C%C6%B0_tr%E1%BA%A7n_l%E1%BA%A1c_%C4%91%E1%BA%A1o_ph%C3%BA' },
+      { cat: 'thien', subjs: ['hoa_sen', 'tu_quan_tu', 'ca_chep'], daitu: 'AN', text: 'Thở vào tâm tĩnh lặng,\nThở ra miệng mỉm cười.', author: 'Thiền sư Thích Nhất Hạnh — Kệ an trú', url: 'https://plumvillage.org/about/thich-nhat-hanh/calligraphy' },
+      { cat: 'thien', subjs: ['trau', 'nhan_vat', 'de'], daitu: 'NHẪN', text: 'Một câu nhịn, chín câu lành,\nTâm an vạn sự tự nhiên thành.', author: 'Danh ngôn & Thiền ngữ Việt Nam', url: 'https://nlv.gov.vn/' },
+      { cat: 'thien', subjs: ['ca_chep', 'tom', 'con_trung'], daitu: 'TĨNH', text: 'Nước trong thấy đáy, lòng thanh thấy đạo.', author: 'Cổ ngữ Phương Đông', url: 'https://nlv.gov.vn/' },
+      // 5. Miền Tây & Sông Nước Nam Bộ
+      { cat: 'mientay', subjs: ['hoa_sen', 'ca_chep', 'tom'], daitu: 'SEN', text: 'Tháp Mười đẹp nhất bông sen,\nViệt Nam đẹp nhất có tên Bác Hồ.', author: 'Ca dao Đồng Tháp Mười', url: 'https://vi.wikisource.org/wiki/Ca_dao_Vi%E1%BB%87t_Nam' },
+      { cat: 'mientay', subjs: ['son_thuy', 'trau', 'nhan_vat'], daitu: 'NAM', text: 'Cần Thơ gạo trắng nước trong,\nAi đi đến đó lòng không muốn về.', author: 'Ca dao Miền Tây Nam Bộ', url: 'https://vi.wikisource.org/wiki/Ca_dao_Vi%E1%BB%87t_Nam' },
+      { cat: 'mientay', subjs: ['ho', 'dai_bang'], daitu: 'NGHĨA', text: 'Nhớ câu kiến nghĩa bất vi,\nLàm người thế ấy cũng phi anh hùng.', author: 'Nguyễn Đình Chiểu — Lục Vân Tiên', url: 'https://vi.wikisource.org/wiki/L%E1%BB%A5c_V%C3%A2n_Ti%C3%AAn' },
+      { cat: 'mientay', subjs: ['trau', 'son_thuy', 'ca_chep'], daitu: 'QUÊ', text: 'Bến Tre dừa ngọt sông dài,\nNơi đây lưu luyến lòng người phương xa.', author: 'Ca dao Sông Nước Cửu Long', url: 'https://nlv.gov.vn/' },
+      // 6. Hiếu Đạo, Gia Phong & Chúc Phúc
+      { cat: 'hieudao', subjs: ['son_thuy', 'hac_chim'], daitu: 'HIẾU', text: 'Công cha như núi Thái Sơn,\nNghĩa mẹ như nước trong nguồn chảy ra.', author: 'Ca dao Việt Nam', url: 'https://vi.wikisource.org/wiki/Ca_dao_Vi%E1%BB%87t_Nam' },
+      { cat: 'hieudao', subjs: ['ca_chep', 'hoa_sen', 'de'], daitu: 'PHÚC', text: 'Uống nước nhớ nguồn, ăn quả nhớ kẻ trồng cây.', author: 'Tục ngữ Việt Nam', url: 'https://vi.wikisource.org/wiki/T%E1%BB%A5c_ng%E1%BB%AF_Vi%E1%BB%87t_Nam' },
+      { cat: 'hieudao', subjs: ['hac_chim', 'tu_quan_tu', 'de'], daitu: 'ĐỨC', text: 'Tiên học lễ, hậu học văn,\nTích đức hành thiện phúc lai lâm.', author: 'Gia huấn cổ truyền Việt Nam', url: 'https://nlv.gov.vn/' },
+      { cat: 'hieudao', subjs: ['tu_quan_tu', 'ca_chep', 'hoa_sen'], daitu: 'LỘC', text: 'Tâm an vạn sự an,\nGia hòa vạn sự hưng.', author: 'Câu đối cổ truyền Việt Nam', url: 'https://www.thivien.net/' }
+    ];
+
+    function filterPoems(cat) {
+      state.poemFilter = cat;
+      document.querySelectorAll('.pcat-btn').forEach(b => {
+        b.classList.toggle('bg-bamboo', b.dataset.pcat === cat);
+        b.classList.toggle('text-xuan', b.dataset.pcat === cat);
+        b.classList.toggle('bg-xuan-dark', b.dataset.pcat !== cat);
+        b.classList.toggle('text-ink', b.dataset.pcat !== cat);
+      });
+      renderPoemsGrid();
+    }
+
+    function buildPoemCardHtml(p, reason = '') {
+      const safeDaitu = p.daitu.replace(/'/g, "\\'");
+      const safeText = p.text.replace(/'/g, "\\'").replace(/\n/g, '\\n');
+      return `
+        <div class="rounded-xl border border-bronze bg-xuan p-3.5 flex flex-col justify-between gap-2.5 hover:border-bamboo transition">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-seal/15 text-seal font-serif font-bold text-xs">Đại tự: ${p.daitu}</span>
+              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-bamboo hover:underline">Nguồn ↗</a>
+            </div>
+            <p class="font-serif italic text-xs text-ink leading-relaxed whitespace-pre-line">"${p.text}"</p>
+            <div class="text-[10px] text-ink-muted font-medium">— ${p.author}</div>
+            ${reason ? `<div class="text-[10px] text-bamboo bg-bamboo/10 px-2 py-1 rounded-md">${reason}</div>` : ''}
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 pt-2 border-t border-bronze/60 text-[11px]">
+            <button onclick="applyPoemToCalligraphy('${safeDaitu}', '${safeText}', false)" class="py-1.5 px-2 rounded-lg bg-xuan-card border border-bronze hover:bg-xuan-dark font-semibold text-ink">✍️ Viết giấy</button>
+            <button onclick="applyPoemToCalligraphy('${safeDaitu}', '${safeText}', true)" class="py-1.5 px-2 rounded-lg bg-bamboo hover:bg-bamboo-dark font-semibold text-xuan">🖼️ Ghép Tranh</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPoemsGrid() {
+      const list = VN_POEMS.filter(p => state.poemFilter === 'all' || p.cat === state.poemFilter);
+      document.getElementById('poems-grid').innerHTML = list.map(p => buildPoemCardHtml(p)).join('');
+    }
+
+    function applyPoemToCalligraphy(daitu, text, mergeInk) {
+      document.getElementById('cal-text').value = daitu;
+      document.getElementById('cal-subtext').value = text.replace(/\n/g, ' — ');
+      document.getElementById('cal-layout').value = mergeInk ? 'ink_merge' : 'daitu_chugiai';
+      switchCalSubTab('cal-a');
+      renderCalligraphyCanvas();
+      showToast(mergeInk ? `Đã ghép chữ "${daitu}" & thơ lên Tranh Thủy Mặc!` : `Đã nạp chữ "${daitu}" & thơ lên giấy Thư Pháp!`, 'success');
+    }
+
+    function autoRecommendPoems() {
+      const subj = document.getElementById('ink-subject').value;
+      const sLabel = (SUBJECT_LABELS[subj] || SUBJECT_LABELS.son_thuy).vi;
+      let matches = VN_POEMS.filter(p => p.subjs.includes(subj));
+      if (matches.length < 3) matches = matches.concat(VN_POEMS.filter(p => !matches.includes(p))).slice(0, 3);
+      else matches = matches.slice(0, 3);
+
+      document.getElementById('poem-recommend-title').textContent = `✨ Tự Đề Xuất Thơ Phú Hòa Hợp Với Tranh: ${sLabel}`;
+      document.getElementById('poem-recommend-grid').innerHTML = matches.map(p => buildPoemCardHtml(p, `Hòa hợp ý họa chủ đề ${sLabel}.`)).join('');
+      document.getElementById('poem-recommend-box').classList.remove('hidden');
+      showToast('Đã tự động đề xuất 3 câu thơ phú khớp với bức tranh của bạn!', 'success');
+    }
+
+    async function runGeminiRecommendPoems() {
+      const btn = document.getElementById('btn-ai-poem');
+      btn.textContent = '⏳ AI đang chọn thơ...';
+      try {
+        const c = document.getElementById('ink-result-canvas');
+        const txt = await callGeminiVision(
+          `Hãy nhìn bức tranh thủy mặc này và đề xuất đúng 3 câu thơ/ca dao nổi tiếng Việt Nam phù hợp nhất để đề thư pháp. Trả về đúng định dạng JSON mảng 3 phần tử: [{"daitu":"1 từ","text":"2 câu thơ","author":"Tác giả - Tác phẩm","reason":"Lý do ngắn gọn"}]. Chỉ trả về JSON thuần.`,
+          c.toDataURL('image/png').split(',')[1]
+        );
+        const cleaned = txt.replace(/```json|```/g, '').trim();
+        const arr = JSON.parse(cleaned);
+        if (Array.isArray(arr) && arr.length) {
+          document.getElementById('poem-recommend-title').textContent = '🤖 Gemini AI Đề Xuất Thơ Phú Theo Thần Thái Bức Tranh';
+          document.getElementById('poem-recommend-grid').innerHTML = arr.slice(0, 3).map(p => buildPoemCardHtml({
+            daitu: p.daitu || 'TÂM', text: p.text || '', author: p.author || 'Thơ Việt Nam', url: 'https://www.thivien.net/'
+          }, p.reason || '')).join('');
+          document.getElementById('poem-recommend-box').classList.remove('hidden');
+          showToast('Gemini AI đã đề xuất 3 câu thơ phú phù hợp nhất!', 'success');
+          return;
+        }
+        throw new Error();
+      } catch {
+        autoRecommendPoems();
+        showToast('Đang chạy Offline — Đã tự động đề xuất thơ phú từ Kho Cục Bộ.', 'info');
+      } finally {
+        btn.textContent = '🤖 AI Đề Xuất Thơ Phú Phù Hợp';
+      }
+    }
+
+    // =========================================================================
+    // 11. KHỞI TẠO ỨNG DỤNG
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initCalUI();
+      renderStaticData();
+      renderSamplesGrid();
+      selectSample('ho_ha_son');
+      renderCalligraphyCanvas();
+    });
+  </script>
+</body>
+</html>
